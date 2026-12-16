@@ -16,7 +16,7 @@
   body {
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 9.5pt;
-    line-height: 1.32;
+    line-height: 1.28;
     color: var(--ink);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -34,7 +34,7 @@
   .headline { margin-top: 2pt; font-size: 11pt; color: var(--accent); font-weight: 600; }
   .contact { text-align: right; color: var(--muted); font-size: 9pt; line-height: 1.5; }
 
-  section { margin-top: 8pt; }
+  section { margin-top: 7pt; }
   h2 {
     font-size: 8.5pt;
     text-transform: uppercase;
@@ -59,7 +59,7 @@
   li { margin: 0.6pt 0; padding-left: 1pt; }
   li::marker { color: var(--accent); }
 
-  .skills { margin: 0; display: grid; grid-template-columns: 76pt 1fr; row-gap: 1.5pt; column-gap: 8pt; }
+  .skills { margin: 0; display: grid; grid-template-columns: 84pt 1fr; row-gap: 1.5pt; column-gap: 8pt; }
   .skills dt { font-weight: 600; }
   .skills dd { margin: 0; color: var(--muted); }
 
@@ -94,7 +94,7 @@
       <div class="role-dates">May 2024 – Present</div>
     </div>
     <ul>
-      <li>Built and run a firm-wide AI analytics assistant on curated Snowflake semantic layers, with team-specific versions</li>
+      <li>Built a firm-wide natural-language analytics assistant on Snowflake Cortex, LLM APIs, and semantic models</li>
       <li>Built an automated call-prep pipeline that emails Snowflake-driven advisor briefings to sales every morning</li>
       <li>Designed Snowflake semantic views and BI-ready layers for Equities, Operations, Sales, and Marketing</li>
       <li>Built and maintain Matillion ETL pipelines ingesting SFTP account feeds, Salesforce, and HubSpot into Snowflake</li>
@@ -161,18 +161,20 @@
 <section>
   <h2>Skills</h2>
   <dl class="skills">
-    <dt>Data</dt>
-    <dd>Snowflake, Matillion ETL, Apache Spark, Airflow, Kafka, Iceberg, data modeling, semantic views and BI layers, RBAC and data masking, data sharing</dd>
-    <dt>AI / ML</dt>
-    <dd>LLM-powered analytics assistants, semantic layers for AI, automated reporting, PyTorch, TensorFlow</dd>
-    <dt>Cloud &amp; DevOps</dt>
-    <dd>AWS (Lambda, Step Functions, Glue, EC2, SageMaker), Terraform, Jenkins, Git, Bitbucket, code review</dd>
     <dt>Languages</dt>
-    <dd>Python, SQL, Java, JavaScript, HTML, C</dd>
+    <dd>Python, SQL, Java, JavaScript</dd>
+    <dt>Data platforms</dt>
+    <dd>Snowflake, Matillion, data modeling, semantic views, role-based access and masking, secure data sharing, relational databases</dd>
+    <dt>Distributed data</dt>
+    <dd>Apache Spark / PySpark, Kafka, Airflow, Iceberg; AWS Glue, Athena, Step Functions</dd>
+    <dt>AI / ML</dt>
+    <dd>Snowflake Cortex, LLM APIs, natural language to SQL, semantic models, pandas, scikit-learn</dd>
     <dt>Integrations</dt>
-    <dd>Salesforce, HubSpot, SFTP file ingestion, OAuth 2.0</dd>
-    <dt>Domain</dt>
-    <dd>Wealth and asset management data; accounts, AUM, and holdings; tax transitions; compliance</dd>
+    <dd>REST APIs, OAuth 2.0, Kafka event streams, SFTP file feeds, Salesforce, HubSpot, zero-copy data sharing</dd>
+    <dt>Cloud &amp; DevOps</dt>
+    <dd>AWS Lambda, S3, IAM; Docker, Terraform, Git, CI/CD</dd>
+    <dt>Frameworks</dt>
+    <dd>Flask, React</dd>
   </dl>
 </section>
 

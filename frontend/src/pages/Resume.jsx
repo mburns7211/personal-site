@@ -1,5 +1,7 @@
 import { Typography, Box, Button, Card, CardContent } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
+import { languages, skillAreas } from '../data/skills';
 import ResumeFile from '../resources/Matthew_Burns_Resume.pdf';  // Import the resume PDF
 
 const experience = [
@@ -9,7 +11,7 @@ const experience = [
     location: 'Philadelphia, PA',
     dates: 'May 2024 – Present',
     bullets: [
-      'Built and run an internal AI analytics assistant used across the firm, on curated Snowflake semantic layers',
+      'Built a natural-language analytics assistant used across the firm, using Snowflake Cortex and LLM APIs to turn questions into SQL over curated semantic models',
       'Delivered versions of the assistant for sales territories, tax transitions, equities, operations, and internal teams',
       'Built an automated call-prep pipeline that emails Snowflake-driven advisor briefings to the sales team every morning',
       'Designed Snowflake semantic views and BI-ready layers for the Equities, Operations, Sales, and Marketing teams',
@@ -127,6 +129,36 @@ const Resume = () => {
           </Card>
         ))}
       </Box>
+
+      <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 2, marginTop: 5, marginBottom: 2 }}>
+        <Typography variant="h3" component="h2">Skills</Typography>
+        <Button component={RouterLink} to="/skills" size="small">Details</Button>
+      </Box>
+      <Card>
+        <CardContent sx={{ padding: { xs: 3, md: 4 } }}>
+          <Box
+            component="dl"
+            sx={{
+              margin: 0,
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', sm: '200px 1fr' },
+              columnGap: 3,
+              rowGap: { xs: 0.5, sm: 1.25 },
+              '& dt': { fontWeight: 600 },
+              '& dd': { margin: 0, color: 'text.secondary', marginBottom: { xs: 1.5, sm: 0 } },
+            }}
+          >
+            <dt>Languages</dt>
+            <dd>{languages.join(', ')}</dd>
+            {skillAreas.map((area) => (
+              <Box component="div" key={area.title} sx={{ display: 'contents' }}>
+                <dt>{area.title}</dt>
+                <dd>{area.tools.join(', ')}</dd>
+              </Box>
+            ))}
+          </Box>
+        </CardContent>
+      </Card>
 
       <Typography variant="h3" component="h2" sx={{ marginTop: 5, marginBottom: 2 }}>
         Education
