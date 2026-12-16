@@ -49,10 +49,12 @@
   p { margin: 0; }
   .profile { color: var(--ink); }
 
-  .role { margin-bottom: 5pt; break-inside: avoid; page-break-inside: avoid; }
+  .role { margin-bottom: 5pt; }
   .role:last-child { margin-bottom: 0; }
   .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
   .role-title { font-weight: 700; }
+  .role-head.sub { margin-top: 2.5pt; }
+  .sub-title { font-weight: 600; color: var(--accent); }
   .role-company { color: var(--muted); font-weight: 500; }
   .role-dates { color: var(--muted); font-size: 9pt; white-space: nowrap; }
   ul { margin: 2pt 0 0; padding-left: 13pt; }
@@ -82,68 +84,48 @@
 
 <section>
   <h2>Profile</h2>
-  <p class="profile">Software and data engineer with 7+ years building data platforms, cloud pipelines, and AI tooling. Led petabyte-scale AWS data migrations at JP Morgan Chase; now own the Snowflake platform at an investment management firm, including a governed AI analytics platform used firm-wide.</p>
+  <p class="profile">Software and data engineer with 7+ years building data platforms, cloud pipelines, and AI tooling. Led petabyte-scale AWS migrations at JP Morgan Chase; now own the Snowflake platform and a governed AI analytics platform used by over half of an investment management firm.</p>
 </section>
 
 <section>
   <h2>Experience</h2>
 
   <div class="role">
-    <div class="role-head">
-      <div><span class="role-title">Data Engineer</span> <span class="role-company">· Clark Capital Management Group</span></div>
-      <div class="role-dates">May 2024 – Present</div>
-    </div>
+    <div class="role-head"><div><span class="role-title">Data Engineer</span> <span class="role-company">· Clark Capital Management Group</span></div><div class="role-dates">May 2024 – Present</div></div>
     <ul>
-      <li>Own the firm&#x27;s Snowflake data platform across DEV, UAT, and PROD, including access control, data masking, and onboarding</li>
-      <li>Built a governed AI analytics platform that lets teams across the firm query company data in plain English</li>
+      <li>Own the firm&#x27;s Snowflake platform across DEV, UAT, and PROD: access control, masking, and onboarding</li>
+      <li>Built a governed AI analytics platform that over half the firm uses to query data in plain English</li>
       <li>Designed semantic models and BI-ready data layers used by sales, operations, investment, and marketing teams</li>
-      <li>Build and maintain Matillion ELT pipelines loading account, CRM, and marketing data from APIs, file feeds, and data shares</li>
+      <li>Build and maintain 20+ Matillion ELT pipelines for account, CRM, and marketing data</li>
       <li>Automated recurring reports and alerts, including AI-generated meeting briefings for the sales team</li>
       <li>Raised engineering standards with required code review, OAuth migrations, credential rotation, and runtime upgrades</li>
     </ul>
   </div>
 
   <div class="role">
-    <div class="role-head">
-      <div><span class="role-title">Lead Software Engineer</span> <span class="role-company">· JP Morgan Chase</span></div>
-      <div class="role-dates">2024</div>
-    </div>
+    <div class="role-head"><div><span class="role-title">JP Morgan Chase</span></div><div class="role-dates">2019 – 2024</div></div>
+    <div class="role-head sub"><div><span class="sub-title">Lead Software Engineer</span></div><div class="role-dates">2024</div></div>
     <ul>
-      <li>Led a team of engineers on a petabyte-scale on-prem to AWS data migration while remaining lead developer</li>
-      <li>Built the migration pipeline on AWS Step Functions, Glue, and Spark, moving 15+ PB with 1000+ jobs running concurrently</li>
-      <li>Enforced company-wide data standards during migration through format validation, cleansing, and type conversion</li>
+      <li>Led a three-person team as lead developer, partnering with 5–6 other team leads on project decisions</li>
+      <li>Owned the landing-to-bronze stage of a 60+ PB data lake migration, cleansing data in flight</li>
+      <li>Built the pipeline on Step Functions, Glue, and Spark, moving 15+ PB with 1000+ concurrent jobs</li>
     </ul>
-  </div>
-
-  <div class="role">
-    <div class="role-head">
-      <div><span class="role-title">Senior Software Engineer</span> <span class="role-company">· JP Morgan Chase</span></div>
-      <div class="role-dates">2023 – 2024</div>
-    </div>
+    <div class="role-head sub"><div><span class="sub-title">Senior Software Engineer</span></div><div class="role-dates">2023 – 2024</div></div>
     <ul>
-      <li>Delivered new capabilities for the enterprise data lake with AWS Lambda, Glue, Spark, and Terraform</li>
+      <li>Delivered new data lake capabilities with AWS Lambda, Glue, Spark, and Terraform</li>
       <li>Drove adoption of Apache Iceberg and Apache Airflow on the data lake platform</li>
     </ul>
-  </div>
-
-  <div class="role">
-    <div class="role-head">
-      <div><span class="role-title">Software Engineer</span> <span class="role-company">· JP Morgan Chase</span></div>
-      <div class="role-dates">2019 – 2023</div>
-    </div>
+    <div class="role-head sub"><div><span class="sub-title">Software Engineer</span></div><div class="role-dates">2019 – 2023</div></div>
     <ul>
       <li>Helped build the firm&#x27;s system of record for technology assets from the ground up as part of a small team</li>
-      <li>Built a Python/Flask calculation engine, fed by Kafka, REST APIs, and SQL, that identified assets in use and where they ran</li>
+      <li>Built a Python/Flask calculation engine, fed by Kafka, REST APIs, and SQL, that mapped assets to hosting</li>
       <li>Built a React UI for exploring technology assets</li>
       <li>Developed a machine learning model that clustered similar records to identify common assets</li>
     </ul>
   </div>
 
   <div class="role">
-    <div class="role-head">
-      <div><span class="role-title">Software Engineer Intern</span> <span class="role-company">· Liberty Mutual</span></div>
-      <div class="role-dates">Summer 2018</div>
-    </div>
+    <div class="role-head"><div><span class="role-title">Software Engineer Intern</span> <span class="role-company">· Liberty Mutual</span></div><div class="role-dates">Summer 2018</div></div>
     <ul>
       <li>Developed features for a Java Spring Boot eSign platform for agents and customers, with BDD tests in Cucumber</li>
       <li>Created training data for a machine learning model</li>
@@ -161,7 +143,7 @@
     <dt>Distributed data</dt>
     <dd>Apache Spark / PySpark, Kafka, Airflow, Iceberg; AWS Glue, Athena, Step Functions</dd>
     <dt>AI</dt>
-    <dd>LLM integration (MCP, Claude), Snowflake Cortex, semantic views, natural language to SQL, pandas, scikit-learn</dd>
+    <dd>LLM integration (MCP, Claude), Snowflake Cortex, semantic views, NL-to-SQL, pandas, scikit-learn</dd>
     <dt>Integrations</dt>
     <dd>REST APIs, OAuth 2.0, Kafka event streams, SFTP file feeds, Salesforce, HubSpot, data sharing</dd>
     <dt>Cloud &amp; DevOps</dt>
