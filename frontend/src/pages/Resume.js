@@ -8,8 +8,7 @@ const experience = [
     title: 'Data Engineer',
     company: 'Clark Capital Management Group',
     location: 'Philadelphia, PA',
-    // TODO: add start date (e.g. 'MMM YYYY – Present'); dates are hidden until set
-    dates: null,
+    dates: 'May 2024 – Present',
     bullets: [
       'Built and run an internal AI analytics assistant used across the firm, on curated Snowflake semantic layers',
       'Delivered versions of the assistant for sales territories, tax transitions, equities, operations, and internal teams',
@@ -25,8 +24,59 @@ const experience = [
       'Required code reviews before merges in Bitbucket and set up a review process for Matillion pull requests',
       'Rotated and cleaned up credentials and access tokens'
     ]
+  },
+  {
+    title: 'Lead Software Engineer',
+    company: 'JP Morgan Chase',
+    dates: '2024',
+    bullets: [
+      'Led a team of engineers migrating on-prem data to the cloud while continuing as lead developer',
+      'Developed and supported the AWS migration pipeline on Step Functions, Glue ETL, and Apache Spark',
+      'Moved over 15 petabytes of historical and new data to the cloud',
+      'Enabled 1000+ data migration jobs to run at once through scalable AWS architecture',
+      'Standardized data to company-wide standards by enforcing formats, cleaning data, and converting fields'
+    ]
+  },
+  {
+    title: 'Senior Software Engineer',
+    company: 'JP Morgan Chase',
+    dates: '2023 – 2024',
+    bullets: [
+      'Served as a senior engineer on the JPMC data lake project, delivering new functionality for business needs',
+      'Developed AWS Lambda functions and Glue jobs using Python, Spark, and Terraform',
+      'Led initiatives to adopt new technologies, including Apache Iceberg and Apache Airflow'
+    ]
+  },
+  {
+    title: 'Software Engineer',
+    company: 'JP Morgan Chase',
+    dates: '2019 – 2023',
+    bullets: [
+      'Built a system of record for JPMC technology assets from the ground up with a small team',
+      'Created data pipelines feeding a calculation engine that identified assets in use, their hosting, and metadata',
+      'Built the calculation engine with Python and Flask, consuming data via Apache Kafka, REST APIs, and SQL',
+      'Built a React UI to visualize technology assets',
+      'Created a machine learning model that clustered similar records to identify common assets'
+    ]
+  },
+  {
+    title: 'Software Engineer Intern',
+    company: 'Liberty Mutual',
+    dates: 'Summer 2018',
+    bullets: [
+      'Developed and tested features for a Java Spring Boot eSign platform for agents and customers',
+      'Wrote BDD tests using Cucumber',
+      'Helped train a machine learning model by creating training data'
+    ]
   }
-  // TODO: add past roles here (title, company, location, dates, bullets)
+];
+
+const education = [
+  {
+    title: 'B.S. in Computer Science',
+    company: 'University of Maryland',
+    dates: '2015 – 2019'
+  }
 ];
 
 const Resume = () => {
@@ -74,6 +124,25 @@ const Resume = () => {
                   <li key={bullet}>{bullet}</li>
                 ))}
               </Box>
+            </CardContent>
+          </Card>
+        ))}
+      </Box>
+
+      <Typography variant="h3" component="h2" sx={{ marginTop: 5, marginBottom: 2 }}>
+        Education
+      </Typography>
+      <Box sx={{ display: 'grid', gap: 2 }}>
+        {education.map((item) => (
+          <Card key={`${item.title}-${item.company}`}>
+            <CardContent sx={{ padding: { xs: 3, md: 4 } }}>
+              <Typography variant="h3" component="h3">{item.company}</Typography>
+              <Typography variant="body1" color="primary" sx={{ fontWeight: 600 }}>
+                {item.title}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {item.dates}
+              </Typography>
             </CardContent>
           </Card>
         ))}

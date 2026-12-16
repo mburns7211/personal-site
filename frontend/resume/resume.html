@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Matthew Burns – Resume</title>
+<style>
+  @page { size: Letter; margin: 0.5in; }
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #1d4ed8;
+    --rule: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.32;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: var(--accent); text-decoration: none; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 6pt;
+    border-bottom: 2px solid var(--accent);
+  }
+  h1 { font-size: 22pt; line-height: 1.1; margin: 0; letter-spacing: -0.02em; font-weight: 700; }
+  .headline { margin-top: 2pt; font-size: 11pt; color: var(--accent); font-weight: 600; }
+  .contact { text-align: right; color: var(--muted); font-size: 9pt; line-height: 1.5; }
+
+  section { margin-top: 8pt; }
+  h2 {
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin: 0 0 4pt;
+    padding-bottom: 2.5pt;
+    border-bottom: 1px solid var(--rule);
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p { margin: 0; }
+  .profile { color: var(--ink); }
+
+  .role { margin-bottom: 5pt; break-inside: avoid; page-break-inside: avoid; }
+  .role:last-child { margin-bottom: 0; }
+  .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .role-title { font-weight: 700; }
+  .role-company { color: var(--muted); font-weight: 500; }
+  .role-dates { color: var(--muted); font-size: 9pt; white-space: nowrap; }
+  ul { margin: 2pt 0 0; padding-left: 13pt; }
+  li { margin: 0.6pt 0; padding-left: 1pt; }
+  li::marker { color: var(--accent); }
+
+  .skills { margin: 0; display: grid; grid-template-columns: 76pt 1fr; row-gap: 1.5pt; column-gap: 8pt; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; color: var(--muted); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18pt; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Matthew Burns</h1>
+    <div class="headline">Software &amp; Data Engineer</div>
+  </div>
+  <div class="contact">
+    <div><a href="mailto:mburns7211@gmail.com">mburns7211@gmail.com</a></div>
+    <div><a href="https://www.linkedin.com/in/matthew-burns-255572108/">linkedin.com/in/matthew-burns-255572108</a></div>
+  </div>
+</header>
+
+<section>
+  <h2>Profile</h2>
+  <p class="profile">Software and data engineer who built large-scale AWS data migration pipelines at JP Morgan Chase and now manages the Snowflake data platform at an asset management firm, building ETL pipelines, semantic layers, and AI analytics tools.</p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="role">
+    <div class="role-head">
+      <div><span class="role-title">Data Engineer</span> <span class="role-company">· Clark Capital Management Group</span></div>
+      <div class="role-dates">May 2024 – Present</div>
+    </div>
+    <ul>
+      <li>Built and run a firm-wide AI analytics assistant on curated Snowflake semantic layers, with team-specific versions</li>
+      <li>Built an automated call-prep pipeline that emails Snowflake-driven advisor briefings to sales every morning</li>
+      <li>Designed Snowflake semantic views and BI-ready layers for Equities, Operations, Sales, and Marketing</li>
+      <li>Built and maintain Matillion ETL pipelines ingesting SFTP account feeds, Salesforce, and HubSpot into Snowflake</li>
+      <li>Integrated Salesforce and Snowflake via Zero Copy data sharing; migrated legacy connectors to OAuth 2.0</li>
+      <li>Automated compliance-restriction reporting with scheduled orchestrations and daily email alerts</li>
+      <li>Administer DEV, UAT, and PROD Snowflake environments: role-based access, onboarding, and masking policies</li>
+      <li>Instituted code reviews in Bitbucket and Matillion, upgraded AWS Lambda runtimes, and rotated credentials</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-head">
+      <div><span class="role-title">Lead Software Engineer</span> <span class="role-company">· JP Morgan Chase</span></div>
+      <div class="role-dates">2024</div>
+    </div>
+    <ul>
+      <li>Led a team of engineers migrating on-prem data to the cloud while continuing as lead developer</li>
+      <li>Developed and supported the AWS migration pipeline on Step Functions, Glue ETL, and Apache Spark</li>
+      <li>Moved over 15 petabytes of historical and new data to the cloud</li>
+      <li>Enabled 1000+ data migration jobs to run at once through scalable AWS architecture</li>
+      <li>Standardized data to company-wide standards by enforcing formats, cleaning data, and converting fields</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-head">
+      <div><span class="role-title">Senior Software Engineer</span> <span class="role-company">· JP Morgan Chase</span></div>
+      <div class="role-dates">2023 – 2024</div>
+    </div>
+    <ul>
+      <li>Served as a senior engineer on the JPMC data lake project, delivering new functionality for business needs</li>
+      <li>Developed AWS Lambda functions and Glue jobs using Python, Spark, and Terraform</li>
+      <li>Led initiatives to adopt new technologies, including Apache Iceberg and Apache Airflow</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-head">
+      <div><span class="role-title">Software Engineer</span> <span class="role-company">· JP Morgan Chase</span></div>
+      <div class="role-dates">2019 – 2023</div>
+    </div>
+    <ul>
+      <li>Built a system of record for JPMC technology assets from the ground up with a small team</li>
+      <li>Created data pipelines feeding a calculation engine that identified assets in use, their hosting, and metadata</li>
+      <li>Built the calculation engine with Python and Flask, consuming data via Apache Kafka, REST APIs, and SQL</li>
+      <li>Built a React UI to visualize technology assets</li>
+      <li>Created a machine learning model that clustered similar records to identify common assets</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-head">
+      <div><span class="role-title">Software Engineer Intern</span> <span class="role-company">· Liberty Mutual</span></div>
+      <div class="role-dates">Summer 2018</div>
+    </div>
+    <ul>
+      <li>Developed and tested features for a Java Spring Boot eSign platform for agents and customers</li>
+      <li>Wrote BDD tests using Cucumber</li>
+      <li>Helped train a machine learning model by creating training data</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Data</dt>
+    <dd>Snowflake, Matillion ETL, Apache Spark, Airflow, Kafka, Iceberg, data modeling, semantic views and BI layers, RBAC and data masking, data sharing</dd>
+    <dt>AI / ML</dt>
+    <dd>LLM-powered analytics assistants, semantic layers for AI, automated reporting, PyTorch, TensorFlow</dd>
+    <dt>Cloud &amp; DevOps</dt>
+    <dd>AWS (Lambda, Step Functions, Glue, EC2, SageMaker), Terraform, Jenkins, Git, Bitbucket, code review</dd>
+    <dt>Languages</dt>
+    <dd>Python, SQL, Java, JavaScript, HTML, C</dd>
+    <dt>Integrations</dt>
+    <dd>Salesforce, HubSpot, SFTP file ingestion, OAuth 2.0</dd>
+    <dt>Domain</dt>
+    <dd>Wealth and asset management data; accounts, AUM, and holdings; tax transitions; compliance</dd>
+  </dl>
+</section>
+
+<div class="two-col">
+  <section>
+    <h2>Education</h2>
+    <div class="role-head">
+      <div><span class="role-title">University of Maryland</span></div>
+      <div class="role-dates">2015 – 2019</div>
+    </div>
+    <div class="muted">B.S. in Computer Science</div>
+  </section>
+  <section>
+    <h2>Accomplishments</h2>
+    <ul>
+      <li>JPMC AWS DeepRacer City Finalist</li>
+      <li>Eagle Scout</li>
+    </ul>
+  </section>
+</div>
+
+</body>
+</html>
