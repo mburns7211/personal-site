@@ -1,37 +1,43 @@
 # Personal Website
 ### *By Matt Burns*
 
+Source for https://mburnsdev.com: a React frontend plus a small API that serves the photography page.
+
 ## Requirements
 * npm
 * react
 * python
+* AWS CLI and AWS SAM CLI (for deploying)
 
-## Infrastructure
-* s3 bucket for domain, mburnsdev.com
-    * static hosting enabled
-        * index.html and error.html pointed to location in bucket
-    * server logging enabled and pointed to logging bucket
-    * block public access disabled
+## Layout
+* `frontend/`: React app (Create React App)
+* `backend/`: SAM stack `personal-backend`, an API Gateway and Lambda (`S3PhotoApiFunction`) that returns presigned URLs for the photos in `mjburns-processed-photos`
+* Photos are watermarked by the separate [photo-processing](https://github.com/mburns7211/photo-processing) stack, which uses [multiwatermark](https://github.com/mburns7211/multiwatermark) as a Lambda layer
 
-* s3 bucket for sub domain
-    * static hosting enabled
-        * redirect enabled pointing to domain bucket
-
-* s3 for logging
-
-* route 53 domain
-    * domain registered (same as bucket name)
-    * hosted zone created
-        * A record created pointed to domain bucket endpoint
-        * CNAME record created pointed to sub domain bucket
+## Infrastructure (us-east-1)
+* **CloudFront** distribution `E1A25SWWWXX518` (`dm1hlj6bo9r0q.cloudfront.net`)
+    * aliases `mburnsdev.com` and `www.mburnsdev.com`
+    * ACM certificate covering both names, TLS 1.2+, HTTP redirects to HTTPS
+    * origin is the `mburnsdev.com` bucket through Origin Access Control (`E25KQ68WY081NS`)
+    * default root object `index.html`; 403/404 return `/index.html` with status 200 so React Router routes work
+    * price class 100 (North America and Europe edges)
+* **S3 bucket `mburnsdev.com`**: private, block public access on, readable only by the CloudFront distribution (bucket policy with `AWS:SourceArn` condition). Server access logs go to `logs.mburnsdev.com`.
+* **S3 bucket `www.mburnsdev.com`**: unused legacy redirect bucket (www is served by CloudFront)
+* **S3 bucket `logs.mburnsdev.com`**: access logs, expired after 90 days by a lifecycle rule
+* **Route 53**: domain `mburnsdev.com` registered with auto-renew. Hosted zone A/AAAA alias records for the apex and `www` point to CloudFront, plus the ACM DNS validation CNAMEs (keep these so the certificate keeps renewing).
+* Account-level S3 Block Public Access is on.
 
 ## Deployment
 ### Front End
-1. from /personal-project-frontend run 
+From `frontend/`:
 ```
-npm run build
+npm run deploy
 ```
+This builds the app, syncs `build/` to the bucket (removing old files), and invalidates the CloudFront cache so visitors get the new version right away.
 
-2. Navigate to domain bucket, mburnsdev.com
-3. Delete exisitng files
-4. Upload all files in /personal-project-frontend/build directory
+### Back End (photo API)
+From `backend/`:
+```
+sam build && sam deploy --guided
+```
+`samconfig.toml` is git-ignored. The first `sam deploy` recreates the SAM managed artifacts bucket if it doesn't exist.
