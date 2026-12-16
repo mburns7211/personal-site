@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Box, Button, Card, CircularProgress, Typography } from "@mui/material";
 import PageHeader from "../components/PageHeader";
 
@@ -20,15 +20,14 @@ const Photography = () => {
             });
     }, []);
 
-    const nextPhoto = () => {
+    // Move by `step` photos (wrapping around) and reset the rotation.
+    const showPhoto = useCallback((step) => {
         setRotation(0);
-        setCurrentIndex((prev) => (prev + 1) % photos.length);
-    };
+        setCurrentIndex((prev) => (prev + step + photos.length) % photos.length);
+    }, [photos.length]);
 
-    const prevPhoto = () => {
-        setRotation(0);
-        setCurrentIndex((prev) => (prev - 1 + photos.length) % photos.length);
-    };
+    const nextPhoto = () => showPhoto(1);
+    const prevPhoto = () => showPhoto(-1);
 
     const rotatePhoto = () => {
         setRotation((prev) => prev + 90);
@@ -38,13 +37,12 @@ const Photography = () => {
     useEffect(() => {
         const onKey = (e) => {
             if (!photos.length) return;
-            if (e.key === "ArrowRight") nextPhoto();
-            if (e.key === "ArrowLeft") prevPhoto();
+            if (e.key === "ArrowRight") showPhoto(1);
+            if (e.key === "ArrowLeft") showPhoto(-1);
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [photos.length]);
+    }, [photos.length, showPhoto]);
 
     // Preload the neighbouring photos so Back / Forward show them instantly.
     useEffect(() => {

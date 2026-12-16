@@ -1,4 +1,3 @@
-import React from 'react';
 import { Typography, Box, Card, CardContent, Chip } from '@mui/material';
 import PageHeader from '../components/PageHeader';
 

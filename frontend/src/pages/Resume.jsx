@@ -1,4 +1,3 @@
-import React from 'react';
 import { Typography, Box, Button, Card, CardContent } from '@mui/material';
 import PageHeader from '../components/PageHeader';
 import ResumeFile from '../resources/Matthew_Burns_Resume.pdf';  // Import the resume PDF

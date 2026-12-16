@@ -4,13 +4,12 @@
 Source for https://mburnsdev.com: a React frontend plus a small API that serves the photography page.
 
 ## Requirements
-* npm
-* react
+* Node.js 20.19+, 22.13+ or 24+ (LTS recommended) and npm
 * python
 * AWS CLI and AWS SAM CLI (for deploying)
 
 ## Layout
-* `frontend/`: React app (Create React App)
+* `frontend/`: React app (Vite, MUI, React Router); see `frontend/README.md` for local development
 * `backend/`: SAM stack `personal-backend`, an API Gateway and Lambda (`S3PhotoApiFunction`) that returns presigned URLs for the photos in `mjburns-processed-photos`
 * Photos are watermarked by the separate [photo-processing](https://github.com/mburns7211/photo-processing) stack, which uses [multiwatermark](https://github.com/mburns7211/multiwatermark) as a Lambda layer
 
@@ -45,7 +44,7 @@ From `frontend/`:
 ```
 npm run deploy
 ```
-This builds the app, syncs `build/` to the bucket (removing old files), and invalidates the CloudFront cache so visitors get the new version right away.
+This builds the app with Vite (`npm run build`, output in `build/`), syncs `build/` to the bucket (removing old files), and invalidates the CloudFront cache so visitors get the new version right away.
 
 ### Back End (photo API)
 From `backend/`:
