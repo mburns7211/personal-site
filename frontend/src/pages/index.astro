@@ -1,0 +1,113 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { figures, featuredPhotos } from '../data/site.js';
+import { skillAreas } from '../data/skills.js';
+import { experience } from '../data/resume.js';
+
+const plates = ['I', 'II', 'III'];
+const career = experience.flatMap((job) =>
+  job.roles.map((role) => ({ title: role.title, company: job.company, dates: role.dates ?? job.dates })),
+);
+---
+<Layout>
+  <p class="kicker">Software &amp; Data Engineer · Philadelphia</p>
+  <h1 class="display">Building data platforms people <em>actually</em> use.</h1>
+
+  <div class="dek">
+    <p>
+      I'm a data engineer at Clark Capital Management Group, where I own the Snowflake platform and the
+      pipelines that feed it. Lately my work sits where data meets AI: a governed platform that lets people
+      across the firm ask questions of our data in plain English and get answers that match the official numbers.
+    </p>
+    <p>
+      Before that I spent five years at JP Morgan Chase, rising to lead engineer on a petabyte-scale
+      migration to AWS. Away from the keyboard I take photos, and some of them live on this site.
+      <span class="sign sans">— Matt</span>
+    </p>
+  </div>
+  <div class="actions">
+    <a class="button" href="/resume">Read my resume</a>
+    <a class="button ghost" href="/contact">Get in touch</a>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="num">01</span><h2>By the numbers</h2></div>
+    <div class="figures">
+      {figures.map((f) => <div><strong>{f.value}</strong><span class="sans">{f.label}</span></div>)}
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="num">02</span><h2>What I work on</h2><a href="/skills">All skills →</a></div>
+    <div class="areas">
+      {skillAreas.map((area) => (
+        <div class="area">
+          <h3>{area.title}</h3>
+          <p>{area.summary}</p>
+          <div class="tools">{area.tools.slice(0, 4).join(' · ')}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="num">03</span><h2>From the photo archive</h2><a href="/photography">See them all →</a></div>
+    <div class="plates">
+      {featuredPhotos.map((photo, i) => (
+        <figure class={i === 0 ? 'lead' : undefined}>
+          <a href="/photography"><img src={photo.src} alt={photo.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" width="1600" height="1067" /></a>
+          <figcaption>Plate {plates[i]}. {photo.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="num">04</span><h2>Career</h2><a href="/resume">Full resume →</a></div>
+    <div class="career">
+      {career.map((c) => (
+        <div><span class="sans when">{c.dates}</span><b>{c.title}</b><span class="where">{c.company}</span></div>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .dek { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule); }
+  .dek p { margin: 0; }
+  .sign { display: block; margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .figures div { padding: 0 22px; border-left: 1px solid var(--rule); }
+  .figures div:first-child { padding-left: 0; border-left: 0; }
+  .figures strong { display: block; font-size: 48px; font-weight: 400; line-height: 1; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .figures span { font-size: 13px; color: var(--muted); }
+
+  .areas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; }
+  .area { padding: 20px 0; border-bottom: 1px solid var(--rule); }
+  .area h3 { margin: 0 0 4px; font-size: 22px; }
+  .area p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .plates { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; gap: 22px; }
+  .plates figure { margin: 0; }
+  .plates .lead { grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; }
+  .plates img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--paper-deep); }
+  .plates a:hover img { opacity: 0.92; }
+  figcaption { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 8px; }
+
+  .career div { display: grid; grid-template-columns: 160px 1fr auto; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .career b { font-weight: 400; font-size: 20px; }
+  .career .when { font-size: 13px; color: var(--muted); }
+  .career .where { color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 720px) {
+    .dek, .areas, .plates { grid-template-columns: 1fr; gap: 24px; }
+    .areas { gap: 0; }
+    .plates .lead { grid-row: auto; }
+    .figures { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+    .figures div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .figures strong { font-size: 40px; }
+    .career div { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

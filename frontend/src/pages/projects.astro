@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { projects, GITHUB } from '../data/site.js';
+---
+<Layout title="Projects" description="Side projects and experiments by Matt Burns, with source on GitHub.">
+  <p class="kicker">Projects</p>
+  <h1 class="title">Things I build for <em>fun</em>.</h1>
+  <p class="lede">Side projects and experiments, with the source on <a href={GITHUB}>GitHub</a>.</p>
+
+  <section>
+    {projects.map((p, i) => (
+      <a class="project" href={p.link} rel="noopener noreferrer">
+        <span class="sans num">{String(i + 1).padStart(2, '0')}</span>
+        <div class="text">
+          <h2>{p.title}</h2>
+          <p>{p.description}</p>
+        </div>
+        <span class="sans go">GitHub →</span>
+      </a>
+    ))}
+  </section>
+</Layout>
+
+<style>
+  section { border-top: 1px solid var(--ink); }
+  .project { display: grid; grid-template-columns: 60px 1fr auto; gap: 20px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+  .project:hover { color: var(--ink); }
+  .project:hover h2 { color: var(--accent); }
+  .num { font-size: 12px; letter-spacing: 0.16em; color: var(--muted); }
+  h2 { margin: 0; font-size: clamp(26px, 3.5vw, 36px); line-height: 1.15; transition: color 0.15s; }
+  p { margin: 6px 0 0; color: var(--muted); }
+  .go { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  @media (max-width: 720px) {
+    .project { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>

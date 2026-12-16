@@ -1,0 +1,4 @@
+{
+  "Comment": "Map clean page URLs to /<page>/index.html",
+  "Runtime": "cloudfront-js-2.0"
+}

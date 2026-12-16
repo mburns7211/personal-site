@@ -10,7 +10,7 @@ LOG_BUCKET=logs.mburnsdev.com
 # Photos: served by the distribution under /photos/* from this bucket (created by the photo-processing stack)
 PHOTOS_BUCKET=mjburns-processed-photos
 PHOTOS_CACHE_POLICY_ID=55e749c2-d9f1-430d-a61e-728924393313
-CF_FUNCTIONS=(mburnsdev-photos-path mburnsdev-photos-headers)
+CF_FUNCTIONS=(mburnsdev-photos-path mburnsdev-photos-headers mburnsdev-site-index)
 ALL_BUCKETS=(mburnsdev.com www.mburnsdev.com logs.mburnsdev.com mjburns-raw-photos mjburns-processed-photos)
 LOG_GROUPS=(/aws/lambda/S3PhotoApiFunction /aws/lambda/PhotoProcessingFunction)
 export AWS_DEFAULT_REGION=us-east-1

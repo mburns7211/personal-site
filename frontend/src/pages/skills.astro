@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { languages, skillAreas } from '../data/skills.js';
+---
+<Layout title="Skills" description="The areas Matt Burns builds in, the tools he uses for each, and an example of the work.">
+  <p class="kicker">Skills</p>
+  <h1 class="title">What I work <em>with</em>.</h1>
+  <p class="lede">The areas I build in, the tools I use for each, and an example of the work.</p>
+
+  <div class="languages">
+    <span class="sans label">Languages</span>
+    <span class="list">{languages.join(' · ')}</span>
+  </div>
+
+  {skillAreas.map((area, i) => (
+    <section class="area">
+      <div class="sec-head"><span class="num">{String(i + 1).padStart(2, '0')}</span><h2>{area.title}</h2></div>
+      <div class="body">
+        <div>
+          <p class="summary">{area.summary}</p>
+          <div class="tools">{area.tools.join(' · ')}</div>
+        </div>
+        <blockquote>
+          <span class="sans label">In practice</span>
+          {area.example}
+        </blockquote>
+      </div>
+    </section>
+  ))}
+</Layout>
+
+<style>
+  .languages { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; margin-top: 48px; padding: 18px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .languages .list { font-size: 26px; letter-spacing: -0.01em; }
+  .label { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .area { margin-top: 64px; }
+  .body { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .summary { margin: 0; font-size: 20px; line-height: 1.45; }
+  blockquote { margin: 0; padding-left: 22px; border-left: 2px solid var(--accent); font-style: italic; color: var(--muted); }
+  blockquote .label { display: block; font-style: normal; margin-bottom: 6px; color: var(--accent); }
+  @media (max-width: 720px) {
+    .body { grid-template-columns: 1fr; gap: 22px; }
+    .languages .list { font-size: 22px; }
+    .area { margin-top: 52px; }
+  }
+</style>

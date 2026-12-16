@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { PHOTO_API } from '../data/site.js';
+---
+<Layout title="Photography" description="Photographs by Matt Burns.">
+  <p class="kicker">Photography</p>
+  <h1 class="title">From the <em>archive</em>.</h1>
+  <p class="lede">A selection of my photos. Use the arrows, your arrow keys, or swipe to browse.</p>
+
+  <section class="viewer" data-api={PHOTO_API}>
+    <div class="frame">
+      <p class="status sans" data-status>Loading photos…</p>
+      <img data-photo alt="" hidden />
+    </div>
+    <div class="bar">
+      <p class="meta sans">
+        <span data-count></span>
+        <a data-full href="#" target="_blank" rel="noopener noreferrer" hidden>View full size ↗</a>
+      </p>
+      <div class="controls">
+        <button class="button ghost" type="button" data-prev aria-label="Previous photo" disabled>←</button>
+        <button class="button ghost" type="button" data-rotate disabled>Rotate</button>
+        <button class="button" type="button" data-next aria-label="Next photo" disabled>→</button>
+      </div>
+    </div>
+    <noscript><p class="sans">The photo viewer needs JavaScript.</p></noscript>
+  </section>
+</Layout>
+
+<style>
+  .viewer { margin-top: 48px; }
+  .frame {
+    position: relative; height: min(68vh, 640px); min-height: 320px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--paper-deep); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); overflow: hidden;
+  }
+  .frame img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.3s, opacity 0.2s; touch-action: pan-y; }
+  .frame img.loading { opacity: 0.4; }
+  .status { margin: 0; color: var(--muted); font-size: 14px; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 16px; }
+  .meta { margin: 0; font-size: 13px; color: var(--muted); display: flex; gap: 16px; }
+  .meta a { color: var(--accent); }
+  .controls { display: flex; gap: 8px; }
+  .controls .button { min-width: 52px; justify-content: center; }
+  .controls .button:disabled { opacity: 0.4; cursor: default; }
+  @media (max-width: 720px) {
+    .frame { height: min(62vh, 520px); }
+    .controls { width: 100%; }
+    .controls .button { flex: 1; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector('.viewer');
+  const img = root.querySelector('[data-photo]');
+  const status = root.querySelector('[data-status]');
+  const count = root.querySelector('[data-count]');
+  const full = root.querySelector('[data-full]');
+  const buttons = root.querySelectorAll('button');
+  let photos = [];
+  let index = 0;
+  let rotation = 0;
+
+  const wrap = (i) => (i + photos.length) % photos.length;
+
+  function preload(i) {
+    const p = new Image();
+    p.decoding = 'async';
+    p.src = photos[wrap(i)].url;
+  }
+
+  function show(i) {
+    index = wrap(i);
+    rotation = 0;
+    const photo = photos[index];
+    img.style.transform = '';
+    img.classList.add('loading');
+    img.src = photo.url;
+    img.alt = `Photo ${index + 1} of ${photos.length}`;
+    count.textContent = `${index + 1} / ${photos.length}`;
+    full.hidden = !photo.original;
+    if (photo.original) full.href = photo.original;
+    history.replaceState(null, '', `#${index + 1}`);
+    preload(index + 1);
+    preload(index - 1);
+  }
+
+  img.addEventListener('load', () => img.classList.remove('loading'));
+
+  root.querySelector('[data-prev]').addEventListener('click', () => show(index - 1));
+  root.querySelector('[data-next]').addEventListener('click', () => show(index + 1));
+  root.querySelector('[data-rotate]').addEventListener('click', () => {
+    rotation += 90;
+    img.style.transform = `rotate(${rotation}deg)`;
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!photos.length || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') show(index + 1);
+    if (e.key === 'ArrowLeft') show(index - 1);
+  });
+
+  let startX = null;
+  img.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  img.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+  });
+
+  fetch(root.dataset.api)
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then((data) => {
+      photos = Array.isArray(data) ? data : [];
+      if (!photos.length) throw new Error('No photos');
+      status.hidden = true;
+      img.hidden = false;
+      buttons.forEach((b) => { b.disabled = false; });
+      const fromHash = parseInt(location.hash.slice(1), 10);
+      show(Number.isFinite(fromHash) ? fromHash - 1 : 0);
+    })
+    .catch(() => {
+      status.textContent = "Photos couldn't be loaded right now.";
+    });
+</script>

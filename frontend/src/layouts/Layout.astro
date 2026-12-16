@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import { nav, EMAIL, GITHUB, LINKEDIN } from '../data/site.js';
+
+const { title, description = 'Matt Burns, software and data engineer in Philadelphia. Data platforms, cloud pipelines, and AI on governed data.' } = Astro.props;
+const fullTitle = title ? `${title} · Matt Burns` : 'Matt Burns · Software & Data Engineer';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+const year = new Date().getFullYear();
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f1ea" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap">
+        <a class="name" href="/">Matthew Burns</a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
+        </nav>
+        <details class="menu">
+          <summary>Menu</summary>
+          <nav class="nav" aria-label="Main">
+            {nav.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <span>© {year} Matthew Burns</span>
+        <nav aria-label="Elsewhere">
+          <a href={GITHUB} rel="noopener noreferrer">GitHub</a>
+          <a href={LINKEDIN} rel="noopener noreferrer">LinkedIn</a>
+          <a href={`mailto:${EMAIL}`}>Email</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

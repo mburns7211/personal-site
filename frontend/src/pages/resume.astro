@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { profile, experience, education, accomplishments } from '../data/resume.js';
+import { languages, skillAreas } from '../data/skills.js';
+import resumePdf from '../resources/Matthew_Burns_Resume.pdf?url';
+---
+<Layout title="Resume" description="Matt Burns: experience at Clark Capital Management Group and JP Morgan Chase, skills, and education.">
+  <p class="kicker">Resume</p>
+  <div class="top">
+    <h1 class="title">Experience</h1>
+    <a class="button ghost" href={resumePdf} download="Matthew_Burns_Resume.pdf">Download PDF</a>
+  </div>
+  <p class="lede">{profile}</p>
+
+  {experience.map((job, i) => (
+    <section class="job">
+      <div class="sec-head">
+        <span class="num">{String(i + 1).padStart(2, '0')}</span>
+        <h2>{job.company}</h2>
+        <span class="sans dates">{[job.dates, job.location].filter(Boolean).join(' · ')}</span>
+      </div>
+      {job.roles.map((role) => (
+        <div class="role">
+          <h3>{role.title}{role.dates && <span class="sans"> · {role.dates}</span>}</h3>
+          <ul>{role.bullets.map((b) => <li>{b}</li>)}</ul>
+        </div>
+      ))}
+    </section>
+  ))}
+
+  <section>
+    <div class="sec-head"><span class="num">{String(experience.length + 1).padStart(2, '0')}</span><h2>Skills</h2><a href="/skills">Details →</a></div>
+    <dl class="skills">
+      <dt class="sans">Languages</dt><dd>{languages.join(', ')}</dd>
+      {skillAreas.map((area) => (<><dt class="sans">{area.title}</dt><dd>{area.tools.join(', ')}</dd></>))}
+    </dl>
+  </section>
+
+  <section class="pair">
+    <div>
+      <div class="sec-head"><h2>Education</h2></div>
+      {education.map((e) => (
+        <p class="edu"><b>{e.school}</b><br />{e.degree}<span class="sans dates"> · {e.dates}</span></p>
+      ))}
+    </div>
+    <div>
+      <div class="sec-head"><h2>Accomplishments</h2></div>
+      <ul>{accomplishments.map((a) => <li>{a}</li>)}</ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  .lede { font-size: 19px; }
+  .job { margin-top: 64px; }
+  .dates { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .role + .role { margin-top: 26px; }
+  .role h3 { margin: 0 0 8px; font-size: 22px; color: var(--accent); }
+  .role h3 span { font-size: 13px; color: var(--muted); letter-spacing: 0; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 6px 0; padding-left: 4px; }
+  li::marker { color: var(--accent); }
+  .skills { display: grid; grid-template-columns: 220px 1fr; gap: 12px 24px; margin: 0; }
+  .skills dt { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+  .skills dd { margin: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .edu { margin: 0; }
+  .edu b { font-weight: 400; font-size: 20px; }
+  @media (max-width: 720px) {
+    .sec-head { flex-wrap: wrap; }
+    .sec-head .dates { width: 100%; }
+    .skills { grid-template-columns: 1fr; gap: 2px; }
+    .skills dd { margin-bottom: 12px; }
+    .pair { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>

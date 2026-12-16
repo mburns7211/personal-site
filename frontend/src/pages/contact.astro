@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { EMAIL, LINKEDIN, GITHUB } from '../data/site.js';
+---
+<Layout title="Contact" description="How to get in touch with Matt Burns.">
+  <p class="kicker">Contact</p>
+  <h1 class="title">Let's <em>talk</em>.</h1>
+  <p class="lede">The best way to reach me is by email. I'm always happy to hear about interesting data problems.</p>
+
+  <section class="ways">
+    <a href={`mailto:${EMAIL}`}><span class="sans label">Email</span><span class="value">{EMAIL}</span></a>
+    <a href={LINKEDIN} rel="noopener noreferrer"><span class="sans label">LinkedIn</span><span class="value">matthew-burns</span></a>
+    <a href={GITHUB} rel="noopener noreferrer"><span class="sans label">GitHub</span><span class="value">mburns7211</span></a>
+  </section>
+</Layout>
+
+<style>
+  .ways { border-top: 1px solid var(--ink); }
+  .ways a { display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+  .label { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .value { font-size: clamp(22px, 3.2vw, 34px); letter-spacing: -0.015em; overflow-wrap: anywhere; }
+  .ways a:hover .value { color: var(--accent); }
+  @media (max-width: 720px) {
+    .ways a { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>

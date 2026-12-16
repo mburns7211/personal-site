@@ -1,7 +1,7 @@
 # Personal Website
 ### *By Matt Burns*
 
-Source for https://mburnsdev.com: a React frontend plus a small API that serves the photography page.
+Source for https://mburnsdev.com: a static Astro site plus a small API that serves the photography page.
 
 ## Requirements
 * Node.js 20.19+, 22.13+ or 24+ (LTS recommended) and npm
@@ -9,7 +9,7 @@ Source for https://mburnsdev.com: a React frontend plus a small API that serves 
 * AWS CLI and AWS SAM CLI (for deploying)
 
 ## Layout
-* `frontend/`: React app (Vite, MUI, React Router); see `frontend/README.md` for local development
+* `frontend/`: static site (Astro); see `frontend/README.md` for local development
 * `backend/`: SAM stack `personal-backend`, an API Gateway and Lambda (`S3PhotoApiFunction`) that lists the photos in `mjburns-processed-photos` and returns their CloudFront URLs
 * Photos are watermarked by the separate [photo-processing](https://github.com/mburns7211/photo-processing) stack, which uses [multiwatermark](https://github.com/mburns7211/multiwatermark) as a Lambda layer
 
@@ -18,10 +18,10 @@ Source for https://mburnsdev.com: a React frontend plus a small API that serves 
     * aliases `mburnsdev.com` and `www.mburnsdev.com`
     * ACM certificate covering both names, TLS 1.2+, HTTP redirects to HTTPS
     * origin is the `mburnsdev.com` bucket through Origin Access Control (`E25KQ68WY081NS`)
-    * default root object `index.html`; 403/404 return `/index.html` with status 200 so React Router routes work
+    * default root object `index.html`. CloudFront Function `mburnsdev-site-index` (viewer request, default behavior) maps clean page URLs to their files: `/skills` and `/skills/` are fetched as `/skills/index.html`; paths with a file extension are left alone
+    * 403/404 from the origin return `/404.html` with status 404 (the private bucket answers 403 for keys that don't exist)
     * price class 100 (North America and Europe edges)
     * cache behavior `/photos/*` serves the photos: second origin `mjburns-processed-photos` through the same OAC. CloudFront Function `mburnsdev-photos-path` (viewer request) strips the `/photos` prefix because keys sit at the bucket root; `mburnsdev-photos-headers` (viewer response) sets `Content-Type: image/jpeg` (older objects are stored as `binary/octet-stream`; new ones and all `web/` copies are stored as `image/jpeg`) and `Cache-Control: public, max-age=604800, immutable`. Cache policy `mburnsdev-photos-long` keeps photos at the edge for a year (invalidate `/photos/<key>` and `/photos/web/<key>` if a photo is ever replaced under the same name).
-    * trade-off: the 403/404 → `/index.html` error responses are distribution-wide, so a missing photo under `/photos/` returns the SPA page (200 `text/html`) rather than a 404
 * **S3 bucket `mburnsdev.com`**: private, block public access on, readable only by the CloudFront distribution (bucket policy with `AWS:SourceArn` condition). Server access logs go to `logs.mburnsdev.com`.
 * **S3 bucket `mjburns-processed-photos`** (created by the `photo-processing` stack): full-size watermarked photos at the bucket root, plus a web-sized copy of each under `web/<same key>` (long edge 1600 px, progressive JPEG q82, ~320 KB on average vs ~1.5 MB for the full size). The photo-processing Lambda writes both; its `scripts/backfill_web_versions.py` fills in missing `web/` copies. Private, block public access on, not listable from outside. Its bucket policy (managed here, not in that stack) lets only this distribution `s3:GetObject`.
 * **Photo API** (SAM stack `personal-backend`, `backend/`): `GET /Prod/get-s3-photos` lists the photos bucket once and returns `[{name, url, original}]` for every key not under `web/`: `url = https://mburnsdev.com/photos/web/<key>` (the web-sized copy; falls back to the full-size URL if the copy doesn't exist yet) and `original = https://mburnsdev.com/photos/<key>` (full size, linked from the page as "View full size"). Python 3.13, 512 MB; the listing is cached in the warm Lambda for 60 s and the response carries `Cache-Control: max-age=300`.
@@ -44,7 +44,7 @@ From `frontend/`:
 ```
 npm run deploy
 ```
-This builds the app with Vite (`npm run build`, output in `build/`), syncs `build/` to the bucket (removing old files), and invalidates the CloudFront cache so visitors get the new version right away.
+This builds the site with Astro (`npm run build`, output in `build/`), syncs `build/` to the bucket (removing old files; hashed files under `_astro/` get a one-year cache header), and invalidates the CloudFront cache so visitors get the new version right away.
 
 ### Back End (photo API)
 From `backend/`:

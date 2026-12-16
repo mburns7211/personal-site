@@ -66,14 +66,14 @@
       {
         "ErrorCachingMinTTL": 10,
         "ErrorCode": 403,
-        "ResponseCode": "200",
-        "ResponsePagePath": "/index.html"
+        "ResponseCode": "404",
+        "ResponsePagePath": "/404.html"
       },
       {
         "ErrorCachingMinTTL": 10,
         "ErrorCode": 404,
-        "ResponseCode": "200",
-        "ResponsePagePath": "/index.html"
+        "ResponseCode": "404",
+        "ResponsePagePath": "/404.html"
       }
     ],
     "Quantity": 2
@@ -97,7 +97,13 @@
     "Compress": true,
     "FieldLevelEncryptionId": "",
     "FunctionAssociations": {
-      "Quantity": 0
+      "Items": [
+        {
+          "EventType": "viewer-request",
+          "FunctionARN": "arn:aws:cloudfront::911167921393:function/mburnsdev-site-index"
+        }
+      ],
+      "Quantity": 1
     },
     "LambdaFunctionAssociations": {
       "Quantity": 0
