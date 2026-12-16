@@ -53,7 +53,9 @@ const theme = createTheme({
     },
     MuiChip: {
       styleOverrides: {
-        root: { borderRadius: 8, fontWeight: 500, background: '#f1f5f9', color: ink },
+        root: { borderRadius: 8, fontWeight: 500, background: '#f1f5f9', color: ink, height: 'auto', maxWidth: '100%' },
+        // Long labels wrap on narrow screens instead of being cut off.
+        label: { whiteSpace: 'normal', paddingTop: 4, paddingBottom: 4 },
       },
     },
     MuiLink: { defaultProps: { underline: 'hover' } },
