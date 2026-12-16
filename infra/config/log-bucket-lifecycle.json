@@ -1,0 +1,20 @@
+{
+  "Rules": [
+    {
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 7
+      },
+      "Expiration": {
+        "Days": 90
+      },
+      "Filter": {
+        "Prefix": ""
+      },
+      "ID": "expire-logs-90d",
+      "NoncurrentVersionExpiration": {
+        "NoncurrentDays": 30
+      },
+      "Status": "Enabled"
+    }
+  ]
+}

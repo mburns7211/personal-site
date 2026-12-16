@@ -1,0 +1,4 @@
+{
+  "TargetBucket": "logs.mburnsdev.com",
+  "TargetPrefix": "logs"
+}

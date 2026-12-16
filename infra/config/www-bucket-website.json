@@ -1,0 +1,6 @@
+{
+  "RedirectAllRequestsTo": {
+    "HostName": "mburnsdev.com",
+    "Protocol": "https"
+  }
+}

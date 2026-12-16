@@ -1,0 +1,4 @@
+{
+  "/aws/lambda/PhotoProcessingFunction": 30,
+  "/aws/lambda/S3PhotoApiFunction": 30
+}

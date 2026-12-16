@@ -1,0 +1,7 @@
+{
+  "Description": "mburnsdev.com bucket",
+  "Name": "mburnsdev-site-oac",
+  "OriginAccessControlOriginType": "s3",
+  "SigningBehavior": "always",
+  "SigningProtocol": "sigv4"
+}

@@ -1,0 +1,120 @@
+{
+  "Aliases": {
+    "Items": [
+      "mburnsdev.com",
+      "www.mburnsdev.com"
+    ],
+    "Quantity": 2
+  },
+  "CacheBehaviors": {
+    "Quantity": 0
+  },
+  "CallerReference": "14d9f280-f118-416f-8e7f-a65ab9644b05",
+  "Comment": "",
+  "ContinuousDeploymentPolicyId": "",
+  "CustomErrorResponses": {
+    "Items": [
+      {
+        "ErrorCachingMinTTL": 10,
+        "ErrorCode": 403,
+        "ResponseCode": "200",
+        "ResponsePagePath": "/index.html"
+      },
+      {
+        "ErrorCachingMinTTL": 10,
+        "ErrorCode": 404,
+        "ResponseCode": "200",
+        "ResponsePagePath": "/index.html"
+      }
+    ],
+    "Quantity": 2
+  },
+  "DefaultCacheBehavior": {
+    "AllowedMethods": {
+      "CachedMethods": {
+        "Items": [
+          "HEAD",
+          "GET"
+        ],
+        "Quantity": 2
+      },
+      "Items": [
+        "HEAD",
+        "GET"
+      ],
+      "Quantity": 2
+    },
+    "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+    "Compress": true,
+    "FieldLevelEncryptionId": "",
+    "FunctionAssociations": {
+      "Quantity": 0
+    },
+    "LambdaFunctionAssociations": {
+      "Quantity": 0
+    },
+    "SmoothStreaming": false,
+    "TargetOriginId": "mburnsdev.com.s3-website-us-east-1.amazonaws.com",
+    "TrustedKeyGroups": {
+      "Enabled": false,
+      "Quantity": 0
+    },
+    "TrustedSigners": {
+      "Enabled": false,
+      "Quantity": 0
+    },
+    "ViewerProtocolPolicy": "redirect-to-https"
+  },
+  "DefaultRootObject": "index.html",
+  "Enabled": true,
+  "HttpVersion": "http2and3",
+  "IsIPV6Enabled": true,
+  "Logging": {
+    "Bucket": "",
+    "Enabled": false,
+    "IncludeCookies": false,
+    "Prefix": ""
+  },
+  "OriginGroups": {
+    "Quantity": 0
+  },
+  "Origins": {
+    "Items": [
+      {
+        "ConnectionAttempts": 3,
+        "ConnectionTimeout": 10,
+        "CustomHeaders": {
+          "Quantity": 0
+        },
+        "DomainName": "mburnsdev.com.s3.us-east-1.amazonaws.com",
+        "Id": "mburnsdev.com.s3-website-us-east-1.amazonaws.com",
+        "OriginAccessControlId": "E25KQ68WY081NS",
+        "OriginPath": "",
+        "OriginShield": {
+          "Enabled": false
+        },
+        "S3OriginConfig": {
+          "OriginAccessIdentity": ""
+        }
+      }
+    ],
+    "Quantity": 1
+  },
+  "PriceClass": "PriceClass_100",
+  "Restrictions": {
+    "GeoRestriction": {
+      "Quantity": 0,
+      "RestrictionType": "none"
+    }
+  },
+  "Staging": false,
+  "ViewerCertificate": {
+    "ACMCertificateArn": "arn:aws:acm:us-east-1:911167921393:certificate/8d5a1c6c-2449-4e5f-9d0c-d9a9d835133d",
+    "Certificate": "arn:aws:acm:us-east-1:911167921393:certificate/8d5a1c6c-2449-4e5f-9d0c-d9a9d835133d",
+    "CertificateSource": "acm",
+    "CloudFrontDefaultCertificate": false,
+    "MinimumProtocolVersion": "TLSv1.2_2021",
+    "SSLSupportMethod": "sni-only"
+  },
+  "WebACLId": ""
+}

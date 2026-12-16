@@ -1,0 +1,19 @@
+{
+  "Statement": [
+    {
+      "Action": "s3:GetObject",
+      "Condition": {
+        "StringEquals": {
+          "AWS:SourceArn": "arn:aws:cloudfront::911167921393:distribution/E1A25SWWWXX518"
+        }
+      },
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "cloudfront.amazonaws.com"
+      },
+      "Resource": "arn:aws:s3:::mburnsdev.com/*",
+      "Sid": "AllowCloudFrontOAC"
+    }
+  ],
+  "Version": "2012-10-17"
+}

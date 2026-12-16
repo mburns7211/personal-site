@@ -27,6 +27,14 @@ Source for https://mburnsdev.com: a React frontend plus a small API that serves 
 * **Route 53**: domain `mburnsdev.com` registered with auto-renew. Hosted zone A/AAAA alias records for the apex and `www` point to CloudFront, plus the ACM DNS validation CNAMEs (keep these so the certificate keeps renewing).
 * Account-level S3 Block Public Access is on.
 
+### Infrastructure as files (`infra/`)
+The live AWS configuration above is stored in `infra/config/` and is the source of truth.
+* `./infra/check.sh`: compares live AWS with git and exits 1 on drift
+* `./infra/apply.sh`: pushes `infra/config/` to AWS (safe to re-run; only updates CloudFront when it changed)
+* `./infra/snapshot.sh`: writes the live configuration into `infra/config/`; use it after a console change, then commit
+
+Resource IDs live in `infra/settings.sh`.
+
 ## Deployment
 ### Front End
 From `frontend/`:

@@ -1,0 +1,9 @@
+{
+  "Domain": "mburnsdev.com",
+  "RenewalEligibility": "ELIGIBLE",
+  "SANs": [
+    "mburnsdev.com",
+    "www.mburnsdev.com"
+  ],
+  "Validation": null
+}
