@@ -37,7 +37,7 @@ const experience = [
         dates: "2024",
         bullets: [
           "Led a three-person team as lead developer, partnering with 5–6 other team leads on project decisions",
-          "Owned the landing-to-bronze stage of a 60+ PB data lake migration, cleansing data in flight",
+          "Owned the landing-to-bronze stage of the enterprise data lake migration, cleansing data in flight",
           "Built the pipeline on Step Functions, Glue, and Spark, moving 15+ PB with 1000+ concurrent jobs"
         ]
       },
