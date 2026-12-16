@@ -20,7 +20,7 @@ const experience = [
           "Own the firm's Snowflake platform across DEV, UAT, and PROD: access control, masking, and onboarding",
           "Built a governed AI analytics platform that over half the firm uses to query data in plain English",
           "Designed semantic models and BI-ready data layers used by sales, operations, investment, and marketing teams",
-          "Build and maintain 20+ Matillion ELT pipelines for account, CRM, and marketing data",
+          "Build and maintain ~100 Matillion ELT jobs that ingest 20+ data sources into analytics-ready models",
           "Automated recurring reports and alerts, including AI-generated meeting briefings for the sales team",
           "Raised engineering standards with required code review, OAuth migrations, credential rotation, and runtime upgrades"
         ]
