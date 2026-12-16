@@ -1,17 +1,23 @@
 import { useState, useEffect } from "react";
+import { Box, Button, Card, CircularProgress, Typography } from "@mui/material";
+import PageHeader from "../components/PageHeader";
+
+const API_URL = "https://0mm3sz7j87.execute-api.us-east-1.amazonaws.com/Prod/get-s3-photos";
 
 const Photography = () => {
     const [photos, setPhotos] = useState([]);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [rotation, setRotation] = useState(0);
-
-    const API_URL = "https://0mm3sz7j87.execute-api.us-east-1.amazonaws.com/Prod/get-s3-photos";
+    const [error, setError] = useState(false);
 
     useEffect(() => {
         fetch(API_URL)
             .then((res) => res.json())
             .then((data) => setPhotos(data))
-            .catch((err) => console.error("Error fetching photos:", err));
+            .catch((err) => {
+                console.error("Error fetching photos:", err);
+                setError(true);
+            });
     }, []);
 
     const nextPhoto = () => {
@@ -28,28 +34,80 @@ const Photography = () => {
         setRotation((prev) => prev + 90);
     };
 
-    if (!photos.length) return <p>Loading photos...</p>;
+    // Arrow keys move between photos.
+    useEffect(() => {
+        const onKey = (e) => {
+            if (!photos.length) return;
+            if (e.key === "ArrowRight") nextPhoto();
+            if (e.key === "ArrowLeft") prevPhoto();
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [photos.length]);
+
+    const photo = photos[currentIndex];
 
     return (
-        <div style={{ textAlign: "center" }}>
-            <h2>Photo Viewer</h2>
-            <img
-                src={photos[currentIndex].url}
-                alt={photos[currentIndex].name}
-                style={{
-                    maxWidth: "500px",
-                    maxHeight: "500px",
-                    transform: `rotate(${rotation}deg)`,
-                    transition: "transform 0.3s",
-                }}
+        <Box>
+            <PageHeader
+                eyebrow="Photography"
+                title="Photo viewer"
+                subtitle="A selection of my photos. Use the buttons or your arrow keys to browse."
             />
-            <p>{photos[currentIndex].name}</p>
-            <div>
-                <button onClick={prevPhoto}>Back</button>
-                <button onClick={rotatePhoto}>Rotate</button>
-                <button onClick={nextPhoto}>Forward</button>
-            </div>
-        </div>
+            <Card sx={{ padding: { xs: 2, md: 3 } }}>
+                <Box
+                    sx={{
+                        height: { xs: 360, md: 520 },
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        backgroundColor: "#f1f5f9",
+                        borderRadius: 2,
+                        overflow: "hidden",
+                    }}
+                >
+                    {error && <Typography color="text.secondary">Photos couldn't be loaded right now.</Typography>}
+                    {!error && !photo && <CircularProgress size={28} />}
+                    {photo && (
+                        <Box
+                            component="img"
+                            src={photo.url}
+                            alt={photo.name}
+                            sx={{
+                                maxWidth: "100%",
+                                maxHeight: "100%",
+                                objectFit: "contain",
+                                transform: `rotate(${rotation}deg)`,
+                                transition: "transform 0.3s",
+                            }}
+                        />
+                    )}
+                </Box>
+                {photo && (
+                    <Box
+                        sx={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            gap: 2,
+                            marginTop: 2,
+                        }}
+                    >
+                        <Typography variant="body2" color="text.secondary">
+                            {currentIndex + 1} / {photos.length}
+                            {photo.name ? ` · ${photo.name}` : ""}
+                        </Typography>
+                        <Box sx={{ display: "flex", gap: 1 }}>
+                            <Button variant="outlined" onClick={prevPhoto}>Back</Button>
+                            <Button variant="outlined" onClick={rotatePhoto}>Rotate</Button>
+                            <Button variant="contained" onClick={nextPhoto}>Forward</Button>
+                        </Box>
+                    </Box>
+                )}
+            </Card>
+        </Box>
     );
 };
 

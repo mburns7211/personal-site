@@ -1,66 +1,65 @@
 import React from 'react';
-import { Typography, Box, Grid, Paper } from '@mui/material';
+import { Typography, Box, Card, CardContent, Chip } from '@mui/material';
+import PageHeader from '../components/PageHeader';
+
+const skillGroups = [
+  {
+    title: 'Data',
+    skills: [
+      'Snowflake', 'SQL', 'Matillion ETL', 'Data Modeling', 'BI Layer Design',
+      'Semantic Views', 'RBAC and Data Masking', 'Data Sharing',
+      'Multi-Environment Setup (DEV / UAT / PROD)'
+    ]
+  },
+  {
+    title: 'AI',
+    skills: [
+      'LLM-Powered Analytics Assistants', 'Semantic Layers for AI',
+      'Automated Report Generation'
+    ]
+  },
+  {
+    title: 'Integrations',
+    skills: ['Salesforce', 'HubSpot', 'SFTP File Ingestion', 'OAuth 2.0']
+  },
+  {
+    title: 'Cloud and DevOps',
+    skills: [
+      'AWS (Lambda)', 'Python', 'Bitbucket', 'CI and Code Review Workflows',
+      'Credential Management'
+    ]
+  },
+  {
+    title: 'Domain',
+    skills: [
+      'Wealth and Asset Management Data', 'Accounts, AUM, and Holdings',
+      'Tax Transitions', 'Compliance'
+    ]
+  }
+];
 
 const Skills = () => {
-  const languages = [
-    'Python', 'Java', 'JavaScript', 'SQL'
-  ];
-
-  const platforms = [
-    'AWS', 'Snowflake', 'Matillion'
-  ];
-
-  const packages = [
-    'Spark', 'Kafka', 'Pandas', 'Pytorch', 'Tensorflow'
-  ];
-
-  const concepts = [
-    'Data Engineering', 'AI/ML', 'CI/CD', 'TDD'
-  ];
-
   return (
-    <Box sx={{ marginTop: 5 }}>
-      <Typography variant="h4" align="center">Languages</Typography>
-      <Grid container spacing={2} sx={{ marginTop: 3 }}>
-        {languages.map((skill, index) => (
-          <Grid item xs={12} sm={6} md={4} key={index}>
-            <Paper sx={{ padding: 2, textAlign: 'center' }}>
-              <Typography variant="h6">{skill}</Typography>
-            </Paper>
-          </Grid>
+    <Box>
+      <PageHeader
+        eyebrow="Skills"
+        title="What I work with"
+        subtitle="The tools and areas I use day to day, building data platforms for wealth and asset management."
+      />
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' }, gap: 2 }}>
+        {skillGroups.map((group) => (
+          <Card key={group.title}>
+            <CardContent sx={{ padding: 3 }}>
+              <Typography variant="h4" component="h2">{group.title}</Typography>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, marginTop: 2 }}>
+                {group.skills.map((skill) => (
+                  <Chip key={skill} label={skill} size="small" />
+                ))}
+              </Box>
+            </CardContent>
+          </Card>
         ))}
-      </Grid>
-      <Typography variant="h4" align="center">Platforms</Typography>
-      <Grid container spacing={2} sx={{ marginTop: 3 }}>
-        {platforms.map((skill, index) => (
-          <Grid item xs={12} sm={6} md={4} key={index}>
-            <Paper sx={{ padding: 2, textAlign: 'center' }}>
-              <Typography variant="h6">{skill}</Typography>
-            </Paper>
-          </Grid>
-        ))}
-      </Grid>
-      <Typography variant="h4" align="center">Packages and Products</Typography>
-      <Grid container spacing={2} sx={{ marginTop: 3 }}>
-        {packages.map((skill, index) => (
-          <Grid item xs={12} sm={6} md={4} key={index}>
-            <Paper sx={{ padding: 2, textAlign: 'center' }}>
-              <Typography variant="h6">{skill}</Typography>
-            </Paper>
-          </Grid>
-        ))}
-      </Grid>
-
-      <Typography variant="h4" align="center">Concepts</Typography>
-      <Grid container spacing={2} sx={{ marginTop: 3 }}>
-        {concepts.map((skill, index) => (
-          <Grid item xs={12} sm={6} md={4} key={index}>
-            <Paper sx={{ padding: 2, textAlign: 'center' }}>
-              <Typography variant="h6">{skill}</Typography>
-            </Paper>
-          </Grid>
-        ))}
-      </Grid>
+      </Box>
     </Box>
   );
 };
