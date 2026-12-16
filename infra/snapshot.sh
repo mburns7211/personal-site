@@ -6,7 +6,21 @@ cd "$(dirname "$0")"
 source ./settings.sh
 OUT=${1:-config}
 mkdir -p "$OUT"
-j() { python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps(d, indent=2, sort_keys=True))'; }
+# Pretty-print JSON with sorted keys. Function associations are sorted by event type,
+# because CloudFront does not return them in a fixed order.
+j() { python3 -c '
+import json, sys
+def norm(x):
+    if isinstance(x, dict):
+        x = {k: norm(v) for k, v in x.items()}
+        fa = x.get("FunctionAssociations")
+        if isinstance(fa, dict) and isinstance(fa.get("Items"), list):
+            fa["Items"].sort(key=lambda i: (i.get("EventType", ""), i.get("FunctionARN", "")))
+        return x
+    if isinstance(x, list):
+        return [norm(v) for v in x]
+    return x
+print(json.dumps(norm(json.load(sys.stdin)), indent=2, sort_keys=True))'; }
 
 # CloudFront distribution + origin access control
 aws cloudfront get-distribution-config --id "$DISTRIBUTION_ID" --query DistributionConfig --output json | j > "$OUT/cloudfront-distribution.json"
