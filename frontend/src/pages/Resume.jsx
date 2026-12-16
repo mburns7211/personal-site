@@ -4,73 +4,60 @@ import PageHeader from '../components/PageHeader';
 import { languages, skillAreas } from '../data/skills';
 import ResumeFile from '../resources/Matthew_Burns_Resume.pdf';  // Import the resume PDF
 
+const profile = "Software and data engineer with 7+ years building data platforms, cloud pipelines, and AI tooling. Led petabyte-scale AWS data migrations at JP Morgan Chase; now own the Snowflake platform at an investment management firm, including a governed AI analytics platform used firm-wide.";
+
 const experience = [
   {
-    title: 'Data Engineer',
-    company: 'Clark Capital Management Group',
-    location: 'Philadelphia, PA',
-    dates: 'May 2024 – Present',
+    title: "Data Engineer",
+    company: "Clark Capital Management Group",
+    location: "Philadelphia, PA",
+    dates: "May 2024 \u2013 Present",
     bullets: [
-      'Built a governed AI platform used across the firm: Snowflake semantic views served to Claude through an MCP server over OAuth, with full role-based access',
-      'Set up a sandbox → DEV → UAT → PROD path where business users prototype AI artifacts that are then standardized and secured before wider release',
-      'Designed semantic views that teams query directly in Claude chat, with answers that match official reporting',
-      'Delivered AI tooling for sales territories, tax transitions, equities, operations, and internal teams',
-      'Generated advisor call-prep briefings with Cortex AI_COMPLETE in a Snowflake procedure, called from a Claude skill',
-      'Built an automated call-prep pipeline that emails Snowflake-driven advisor briefings to the sales team every morning',
-      'Designed Snowflake semantic views and BI-ready layers for the Equities, Operations, Sales, and Marketing teams',
-      'Built and maintain Matillion ETL pipelines ingesting SFTP account feeds, Salesforce, and HubSpot data into Snowflake',
-      'Automated compliance-restriction reporting with scheduled orchestrations and daily email alerts',
-      'Integrated Salesforce and Snowflake through Zero Copy data sharing and BI tables for opportunities, cases, and email activity',
-      'Migrated legacy connectors to OAuth 2.0 ahead of a hard deadline',
-      'Supported a platform migration with architecture diagrams for SaaS integrations and data masking, plus network and access testing',
-      'Administer DEV, UAT, and PROD Snowflake environments, including role-based access, user onboarding, and masking policies',
-      'Upgraded AWS Lambda functions off end-of-life Python runtimes',
-      'Required code reviews before merges in Bitbucket and set up a review process for Matillion pull requests',
-      'Rotated and cleaned up credentials and access tokens'
+      "Own the firm's Snowflake data platform across DEV, UAT, and PROD, including access control, data masking, and onboarding",
+      "Built a governed AI analytics platform that lets teams across the firm query company data in plain English",
+      "Designed semantic models and BI-ready data layers used by sales, operations, investment, and marketing teams",
+      "Build and maintain Matillion ELT pipelines loading account, CRM, and marketing data from APIs, file feeds, and data shares",
+      "Automated recurring reports and alerts, including AI-generated meeting briefings for the sales team",
+      "Raised engineering standards with required code review, OAuth migrations, credential rotation, and runtime upgrades"
     ]
   },
   {
-    title: 'Lead Software Engineer',
-    company: 'JP Morgan Chase',
-    dates: '2024',
+    title: "Lead Software Engineer",
+    company: "JP Morgan Chase",
+    dates: "2024",
     bullets: [
-      'Led a team of engineers migrating on-prem data to the cloud while continuing as lead developer',
-      'Developed and supported the AWS migration pipeline on Step Functions, Glue ETL, and Apache Spark',
-      'Moved over 15 petabytes of historical and new data to the cloud',
-      'Enabled 1000+ data migration jobs to run at once through scalable AWS architecture',
-      'Standardized data to company-wide standards by enforcing formats, cleaning data, and converting fields'
+      "Led a team of engineers on a petabyte-scale on-prem to AWS data migration while remaining lead developer",
+      "Built the migration pipeline on AWS Step Functions, Glue, and Spark, moving 15+ PB with 1000+ jobs running concurrently",
+      "Enforced company-wide data standards during migration through format validation, cleansing, and type conversion"
     ]
   },
   {
-    title: 'Senior Software Engineer',
-    company: 'JP Morgan Chase',
-    dates: '2023 – 2024',
+    title: "Senior Software Engineer",
+    company: "JP Morgan Chase",
+    dates: "2023 \u2013 2024",
     bullets: [
-      'Served as a senior engineer on the JPMC data lake project, delivering new functionality for business needs',
-      'Developed AWS Lambda functions and Glue jobs using Python, Spark, and Terraform',
-      'Led initiatives to adopt new technologies, including Apache Iceberg and Apache Airflow'
+      "Delivered new capabilities for the enterprise data lake with AWS Lambda, Glue, Spark, and Terraform",
+      "Drove adoption of Apache Iceberg and Apache Airflow on the data lake platform"
     ]
   },
   {
-    title: 'Software Engineer',
-    company: 'JP Morgan Chase',
-    dates: '2019 – 2023',
+    title: "Software Engineer",
+    company: "JP Morgan Chase",
+    dates: "2019 \u2013 2023",
     bullets: [
-      'Built a system of record for JPMC technology assets from the ground up with a small team',
-      'Created data pipelines feeding a calculation engine that identified assets in use, their hosting, and metadata',
-      'Built the calculation engine with Python and Flask, consuming data via Apache Kafka, REST APIs, and SQL',
-      'Built a React UI to visualize technology assets',
-      'Created a machine learning model that clustered similar records to identify common assets'
+      "Helped build the firm's system of record for technology assets from the ground up as part of a small team",
+      "Built a Python/Flask calculation engine, fed by Kafka, REST APIs, and SQL, that identified assets in use and where they ran",
+      "Built a React UI for exploring technology assets",
+      "Developed a machine learning model that clustered similar records to identify common assets"
     ]
   },
   {
-    title: 'Software Engineer Intern',
-    company: 'Liberty Mutual',
-    dates: 'Summer 2018',
+    title: "Software Engineer Intern",
+    company: "Liberty Mutual",
+    dates: "Summer 2018",
     bullets: [
-      'Developed and tested features for a Java Spring Boot eSign platform for agents and customers',
-      'Wrote BDD tests using Cucumber',
-      'Helped train a machine learning model by creating training data'
+      "Developed features for a Java Spring Boot eSign platform for agents and customers, with BDD tests in Cucumber",
+      "Created training data for a machine learning model"
     ]
   }
 ];
@@ -89,6 +76,7 @@ const Resume = () => {
       <PageHeader
         eyebrow="Resume"
         title="Experience"
+        subtitle={profile}
         action={
           <Button
             variant="outlined"
