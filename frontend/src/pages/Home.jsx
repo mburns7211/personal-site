@@ -8,7 +8,7 @@ const focusAreas = [
   },
   {
     title: 'AI analytics',
-    text: 'LLM-powered assistants and automated reports built on curated, governed data.',
+    text: 'A governed AI platform: Snowflake semantic views served to Claude through a secure, role-based MCP.',
   },
   {
     title: 'Pipelines and integrations',
@@ -51,9 +51,10 @@ const Home = () => {
           can actually use. I'm based in Philadelphia, PA.
         </Typography>
         <Typography variant="body1" sx={{ marginTop: 2, fontSize: '1.0625rem' }}>
-          Lately my work sits where data meets AI: I built an internal AI analytics
-          assistant used across the firm, along with automated briefings that land
-          in the sales team's inbox every morning. Outside of work, this site is
+          Lately my work sits where data meets AI: I built a governed AI platform
+          that lets people across the firm ask questions of our data in Claude and
+          get answers that match the official numbers, along with automated
+          briefings that land in the sales team's inbox every morning. Outside of work, this site is
           where I share personal projects and photography.
         </Typography>
       </Box>

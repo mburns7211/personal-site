@@ -10,7 +10,7 @@ export const skillAreas = [
     example: 'Run a Snowflake platform across DEV, UAT, and PROD: pipelines, modeled layers, access roles, and masking policies.',
     tools: [
       'Snowflake', 'Matillion', 'Data modeling', 'Semantic views',
-      'Role-based access & masking', 'Secure data sharing', 'Relational databases'
+      'Role-based access & masking', 'Secure data sharing', 'Oracle', 'SQL Server'
     ]
   },
   {
@@ -24,11 +24,12 @@ export const skillAreas = [
   },
   {
     title: 'AI for analytics',
-    summary: 'Putting LLMs on top of governed data, so answers come from real queries rather than guesses.',
-    example: 'Built a natural-language analytics assistant used across the firm. It turns questions into SQL over curated semantic models, within each user\'s access.',
+    summary: 'Giving LLMs governed access to company data, so answers come from real queries, match the official numbers, and respect who can see what.',
+    example: 'Built a firm-wide AI platform: Snowflake semantic views served to Claude through an MCP server over OAuth, with full role-based access. Business users prototype in a sandbox, and I standardize, secure, and promote their work through DEV, UAT, and PROD.',
     tools: [
-      'Snowflake Cortex', 'LLM APIs', 'Natural language to SQL', 'Semantic models',
-      'pandas', 'scikit-learn'
+      'Model Context Protocol (MCP)', 'Claude connectors & skills', 'Snowflake semantic views',
+      'Snowflake Cortex AI_COMPLETE', 'OAuth & RBAC', 'Natural language to SQL',
+      'Streamlit (prototypes)', 'pandas', 'scikit-learn'
     ]
   },
   {
@@ -44,7 +45,7 @@ export const skillAreas = [
     title: 'Cloud & DevOps',
     summary: 'Infrastructure as code, and changes that are reviewed before they ship.',
     example: 'Built Lambda and Glue infrastructure with Terraform, and set up required code review for warehouse and pipeline changes.',
-    tools: ['AWS Lambda', 'Amazon S3', 'AWS IAM', 'Docker', 'Terraform', 'Git', 'CI/CD']
+    tools: ['AWS Lambda', 'Amazon EC2', 'Amazon S3', 'AWS IAM', 'Docker', 'Terraform', 'Jenkins', 'Git', 'CI/CD']
   },
   {
     title: 'Application development',

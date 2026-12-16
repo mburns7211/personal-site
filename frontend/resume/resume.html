@@ -15,7 +15,7 @@
   html, body { margin: 0; padding: 0; }
   body {
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 9.5pt;
+    font-size: 9.3pt;
     line-height: 1.28;
     color: var(--ink);
     -webkit-print-color-adjust: exact;
@@ -82,7 +82,7 @@
 
 <section>
   <h2>Profile</h2>
-  <p class="profile">Software and data engineer who built large-scale AWS data migration pipelines at JP Morgan Chase and now manages the Snowflake data platform at an asset management firm, building ETL pipelines, semantic layers, and AI analytics tools.</p>
+  <p class="profile">Software and data engineer who built large-scale AWS data migration pipelines at JP Morgan Chase and now manages the Snowflake data platform at an asset management firm, building ETL pipelines, semantic layers, and a governed AI platform.</p>
 </section>
 
 <section>
@@ -94,7 +94,9 @@
       <div class="role-dates">May 2024 – Present</div>
     </div>
     <ul>
-      <li>Built a firm-wide natural-language analytics assistant on Snowflake Cortex, LLM APIs, and semantic models</li>
+      <li>Built a governed firm-wide AI platform: Snowflake semantic views served to Claude via an RBAC-secured MCP</li>
+      <li>Set up sandbox → DEV → UAT → PROD promotion so business-built AI artifacts are standardized and secured</li>
+      <li>Generated advisor call-prep with Cortex AI_COMPLETE in a Snowflake procedure called from a Claude skill</li>
       <li>Built an automated call-prep pipeline that emails Snowflake-driven advisor briefings to sales every morning</li>
       <li>Designed Snowflake semantic views and BI-ready layers for Equities, Operations, Sales, and Marketing</li>
       <li>Built and maintain Matillion ETL pipelines ingesting SFTP account feeds, Salesforce, and HubSpot into Snowflake</li>
@@ -113,8 +115,7 @@
     <ul>
       <li>Led a team of engineers migrating on-prem data to the cloud while continuing as lead developer</li>
       <li>Developed and supported the AWS migration pipeline on Step Functions, Glue ETL, and Apache Spark</li>
-      <li>Moved over 15 petabytes of historical and new data to the cloud</li>
-      <li>Enabled 1000+ data migration jobs to run at once through scalable AWS architecture</li>
+      <li>Moved 15+ petabytes to the cloud, with 1000+ migration jobs running at once on scalable AWS architecture</li>
       <li>Standardized data to company-wide standards by enforcing formats, cleaning data, and converting fields</li>
     </ul>
   </div>
@@ -151,8 +152,7 @@
       <div class="role-dates">Summer 2018</div>
     </div>
     <ul>
-      <li>Developed and tested features for a Java Spring Boot eSign platform for agents and customers</li>
-      <li>Wrote BDD tests using Cucumber</li>
+      <li>Developed features for a Java Spring Boot eSign platform for agents and customers, with BDD tests in Cucumber</li>
       <li>Helped train a machine learning model by creating training data</li>
     </ul>
   </div>
@@ -164,15 +164,15 @@
     <dt>Languages</dt>
     <dd>Python, SQL, Java, JavaScript</dd>
     <dt>Data platforms</dt>
-    <dd>Snowflake, Matillion, data modeling, semantic views, role-based access and masking, secure data sharing, relational databases</dd>
+    <dd>Snowflake, Matillion, data modeling, semantic views, RBAC and masking, Oracle, SQL Server</dd>
     <dt>Distributed data</dt>
     <dd>Apache Spark / PySpark, Kafka, Airflow, Iceberg; AWS Glue, Athena, Step Functions</dd>
-    <dt>AI / ML</dt>
-    <dd>Snowflake Cortex, LLM APIs, natural language to SQL, semantic models, pandas, scikit-learn</dd>
+    <dt>AI</dt>
+    <dd>MCP servers, Claude connectors and skills, semantic views, Cortex AI_COMPLETE, NL-to-SQL, pandas, scikit-learn</dd>
     <dt>Integrations</dt>
-    <dd>REST APIs, OAuth 2.0, Kafka event streams, SFTP file feeds, Salesforce, HubSpot, zero-copy data sharing</dd>
+    <dd>REST APIs, OAuth 2.0, Kafka event streams, SFTP file feeds, Salesforce, HubSpot, data sharing</dd>
     <dt>Cloud &amp; DevOps</dt>
-    <dd>AWS Lambda, S3, IAM; Docker, Terraform, Git, CI/CD</dd>
+    <dd>AWS Lambda, EC2, S3, IAM; Docker, Terraform, Jenkins, Git, CI/CD</dd>
     <dt>Frameworks</dt>
     <dd>Flask, React</dd>
   </dl>

@@ -11,8 +11,11 @@ const experience = [
     location: 'Philadelphia, PA',
     dates: 'May 2024 – Present',
     bullets: [
-      'Built a natural-language analytics assistant used across the firm, using Snowflake Cortex and LLM APIs to turn questions into SQL over curated semantic models',
-      'Delivered versions of the assistant for sales territories, tax transitions, equities, operations, and internal teams',
+      'Built a governed AI platform used across the firm: Snowflake semantic views served to Claude through an MCP server over OAuth, with full role-based access',
+      'Set up a sandbox → DEV → UAT → PROD path where business users prototype AI artifacts that are then standardized and secured before wider release',
+      'Designed semantic views that teams query directly in Claude chat, with answers that match official reporting',
+      'Delivered AI tooling for sales territories, tax transitions, equities, operations, and internal teams',
+      'Generated advisor call-prep briefings with Cortex AI_COMPLETE in a Snowflake procedure, called from a Claude skill',
       'Built an automated call-prep pipeline that emails Snowflake-driven advisor briefings to the sales team every morning',
       'Designed Snowflake semantic views and BI-ready layers for the Equities, Operations, Sales, and Marketing teams',
       'Built and maintain Matillion ETL pipelines ingesting SFTP account feeds, Salesforce, and HubSpot data into Snowflake',
