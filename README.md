@@ -21,7 +21,11 @@ Source for https://mburnsdev.com: a React frontend plus a small API that serves 
     * origin is the `mburnsdev.com` bucket through Origin Access Control (`E25KQ68WY081NS`)
     * default root object `index.html`; 403/404 return `/index.html` with status 200 so React Router routes work
     * price class 100 (North America and Europe edges)
+    * cache behavior `/photos/*` serves the photos: second origin `mjburns-processed-photos` through the same OAC. CloudFront Function `mburnsdev-photos-path` (viewer request) strips the `/photos` prefix because keys sit at the bucket root; `mburnsdev-photos-headers` (viewer response) sets `Content-Type: image/jpeg` (objects are stored as `binary/octet-stream`) and `Cache-Control: public, max-age=604800, immutable`. Cache policy `mburnsdev-photos-long` keeps photos at the edge for a year (invalidate `/photos/<key>` if a photo is ever replaced under the same name).
+    * trade-off: the 403/404 → `/index.html` error responses are distribution-wide, so a missing photo under `/photos/` returns the SPA page (200 `text/html`) rather than a 404
 * **S3 bucket `mburnsdev.com`**: private, block public access on, readable only by the CloudFront distribution (bucket policy with `AWS:SourceArn` condition). Server access logs go to `logs.mburnsdev.com`.
+* **S3 bucket `mjburns-processed-photos`** (created by the `photo-processing` stack): private, block public access on, not listable from outside. Its bucket policy (managed here, not in that stack) lets only this distribution `s3:GetObject`.
+* **Photo API** (SAM stack `personal-backend`, `backend/`): `GET /Prod/get-s3-photos` lists the photos bucket and returns `[{name, url}]` with `url = https://mburnsdev.com/photos/<key>`. Python 3.13, 512 MB; the listing is cached in the warm Lambda for 60 s and the response carries `Cache-Control: max-age=300`.
 * **S3 bucket `www.mburnsdev.com`**: unused legacy redirect bucket (www is served by CloudFront)
 * **S3 bucket `logs.mburnsdev.com`**: access logs, expired after 90 days by a lifecycle rule
 * **Route 53**: domain `mburnsdev.com` registered with auto-renew. Hosted zone A/AAAA alias records for the apex and `www` point to CloudFront, plus the ACM DNS validation CNAMEs (keep these so the certificate keeps renewing).
@@ -33,7 +37,7 @@ The live AWS configuration above is stored in `infra/config/` and is the source 
 * `./infra/apply.sh`: pushes `infra/config/` to AWS (safe to re-run; only updates CloudFront when it changed)
 * `./infra/snapshot.sh`: writes the live configuration into `infra/config/`; use it after a console change, then commit
 
-Resource IDs live in `infra/settings.sh`.
+Resource IDs live in `infra/settings.sh`. The CloudFront Functions' code is in `infra/config/cloudfront-function-*.js`; `apply.sh` updates and publishes a function only when its code or config changed, before updating the distribution. The photo API is deployed with SAM, not these scripts.
 
 ## Deployment
 ### Front End
@@ -46,6 +50,7 @@ This builds the app, syncs `build/` to the bucket (removing old files), and inva
 ### Back End (photo API)
 From `backend/`:
 ```
-sam build && sam deploy --guided
+sam deploy --guided   # first time on a machine (writes samconfig.toml); afterwards: sam deploy --resolve-s3
 ```
+(No `sam build` is needed: the function has no dependencies beyond boto3 from the runtime.)
 `samconfig.toml` is git-ignored. The first `sam deploy` recreates the SAM managed artifacts bucket if it doesn't exist.

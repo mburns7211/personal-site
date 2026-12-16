@@ -1,0 +1,4 @@
+{
+  "Comment": "Strip /photos prefix for the photos bucket origin",
+  "Runtime": "cloudfront-js-2.0"
+}

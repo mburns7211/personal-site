@@ -1,0 +1,20 @@
+{
+  "Comment": "Photos never change: cache for a year at the edge",
+  "DefaultTTL": 31536000,
+  "MaxTTL": 31536000,
+  "MinTTL": 1,
+  "Name": "mburnsdev-photos-long",
+  "ParametersInCacheKeyAndForwardedToOrigin": {
+    "CookiesConfig": {
+      "CookieBehavior": "none"
+    },
+    "EnableAcceptEncodingBrotli": false,
+    "EnableAcceptEncodingGzip": false,
+    "HeadersConfig": {
+      "HeaderBehavior": "none"
+    },
+    "QueryStringsConfig": {
+      "QueryStringBehavior": "none"
+    }
+  }
+}

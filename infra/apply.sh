@@ -22,6 +22,35 @@ aws s3api put-bucket-logging --bucket "$SITE_BUCKET" --bucket-logging-status \
 aws s3api put-bucket-lifecycle-configuration --bucket "$LOG_BUCKET" --lifecycle-configuration "file://$C/log-bucket-lifecycle.json"
 aws s3api put-bucket-website --bucket "$WWW_BUCKET" --website-configuration "file://$C/www-bucket-website.json"
 
+echo "S3: photos bucket policy"
+aws s3api put-bucket-policy --bucket "$PHOTOS_BUCKET" --policy "file://$C/photos-bucket-policy.json"
+
+echo "CloudFront: functions (create/update + publish only if changed)"
+for f in "${CF_FUNCTIONS[@]}"; do
+  CFG=$(python3 -c 'import json,sys;print(json.dumps(json.load(open(sys.argv[1]))))' "$C/cloudfront-function-$f.json")
+  if ! aws cloudfront describe-function --name "$f" >/dev/null 2>&1; then
+    aws cloudfront create-function --name "$f" --function-config "$CFG" --function-code "fileb://$C/cloudfront-function-$f.js" >/dev/null
+  else
+    aws cloudfront get-function --name "$f" --stage LIVE "$TMP/$f.js" >/dev/null
+    aws cloudfront describe-function --name "$f" --stage LIVE --query FunctionSummary.FunctionConfig --output json > "$TMP/$f.json"
+    if cmp -s "$TMP/$f.js" "$C/cloudfront-function-$f.js" && \
+       python3 -c 'import json,sys;sys.exit(json.load(open(sys.argv[1]))!=json.load(open(sys.argv[2])))' "$TMP/$f.json" "$C/cloudfront-function-$f.json"; then
+      echo "  $f unchanged"; continue
+    fi
+    aws cloudfront update-function --name "$f" --if-match "$(aws cloudfront describe-function --name "$f" --query ETag --output text)" \
+      --function-config "$CFG" --function-code "fileb://$C/cloudfront-function-$f.js" >/dev/null
+  fi
+  aws cloudfront publish-function --name "$f" --if-match "$(aws cloudfront describe-function --name "$f" --query ETag --output text)" >/dev/null
+  echo "  $f published"
+done
+
+echo "CloudFront: photos cache policy (only if changed)"
+aws cloudfront get-cache-policy-config --id "$PHOTOS_CACHE_POLICY_ID" --output json > "$TMP/cp.json"
+if ! python3 -c 'import json,sys;sys.exit(json.load(open(sys.argv[1]))["CachePolicyConfig"]!=json.load(open(sys.argv[2])))' "$TMP/cp.json" "$C/cloudfront-cache-policy-photos.json"; then
+  aws cloudfront update-cache-policy --id "$PHOTOS_CACHE_POLICY_ID" --if-match "$(python3 -c 'import json;print(json.load(open("'$TMP'/cp.json"))["ETag"])')" \
+    --cache-policy-config "file://$C/cloudfront-cache-policy-photos.json" >/dev/null
+fi
+
 echo "CloudFront: origin access control + distribution (only if changed)"
 OAC_ETAG=$(aws cloudfront get-origin-access-control --id "$OAC_ID" --query ETag --output text)
 aws cloudfront get-origin-access-control-config --id "$OAC_ID" --query OriginAccessControlConfig --output json > "$TMP/oac.json"

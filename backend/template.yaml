@@ -6,17 +6,18 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: S3PhotoApiFunction
-      Runtime: python3.9
+      Runtime: python3.13
       Handler: app.lambda_handler
       CodeUri: api/get_photo
       Timeout: 10
-      MemorySize: 128
+      MemorySize: 512
       Policies:
         - S3ReadPolicy:
             BucketName: mjburns-processed-photos
       Environment:
         Variables:
           S3_BUCKET_NAME: mjburns-processed-photos
+          PHOTO_BASE_URL: https://mburnsdev.com/photos
       Events:
         Api:
           Type: Api

@@ -46,6 +46,16 @@ const Photography = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [photos.length]);
 
+    // Preload the neighbouring photos so Back / Forward show them instantly.
+    useEffect(() => {
+        if (photos.length < 2) return;
+        [currentIndex + 1, currentIndex - 1].forEach((i) => {
+            const img = new Image();
+            img.decoding = "async";
+            img.src = photos[(i + photos.length) % photos.length].url;
+        });
+    }, [photos, currentIndex]);
+
     const photo = photos[currentIndex];
 
     return (
@@ -74,6 +84,7 @@ const Photography = () => {
                             component="img"
                             src={photo.url}
                             alt={photo.name}
+                            decoding="async"
                             sx={{
                                 maxWidth: "100%",
                                 maxHeight: "100%",

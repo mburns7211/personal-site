@@ -12,6 +12,16 @@ j() { python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps(d, i
 aws cloudfront get-distribution-config --id "$DISTRIBUTION_ID" --query DistributionConfig --output json | j > "$OUT/cloudfront-distribution.json"
 aws cloudfront get-origin-access-control-config --id "$OAC_ID" --query OriginAccessControlConfig --output json | j > "$OUT/cloudfront-oac.json"
 
+# CloudFront cache policy + functions for /photos/* (function code is the LIVE stage)
+aws cloudfront get-cache-policy-config --id "$PHOTOS_CACHE_POLICY_ID" --query CachePolicyConfig --output json | j > "$OUT/cloudfront-cache-policy-photos.json"
+for f in "${CF_FUNCTIONS[@]}"; do
+  aws cloudfront describe-function --name "$f" --stage LIVE --query FunctionSummary.FunctionConfig --output json | j > "$OUT/cloudfront-function-$f.json"
+  aws cloudfront get-function --name "$f" --stage LIVE "$OUT/cloudfront-function-$f.js" >/dev/null
+done
+
+# Photos bucket policy (CloudFront OAC read access only)
+aws s3api get-bucket-policy --bucket "$PHOTOS_BUCKET" --query Policy --output text | j > "$OUT/photos-bucket-policy.json"
+
 # Site bucket
 aws s3api get-bucket-policy --bucket "$SITE_BUCKET" --query Policy --output text | j > "$OUT/site-bucket-policy.json"
 aws s3api get-bucket-logging --bucket "$SITE_BUCKET" --query LoggingEnabled --output json | j > "$OUT/site-bucket-logging.json"

@@ -7,7 +7,56 @@
     "Quantity": 2
   },
   "CacheBehaviors": {
-    "Quantity": 0
+    "Items": [
+      {
+        "AllowedMethods": {
+          "CachedMethods": {
+            "Items": [
+              "HEAD",
+              "GET"
+            ],
+            "Quantity": 2
+          },
+          "Items": [
+            "HEAD",
+            "GET"
+          ],
+          "Quantity": 2
+        },
+        "CachePolicyId": "55e749c2-d9f1-430d-a61e-728924393313",
+        "Compress": false,
+        "FieldLevelEncryptionId": "",
+        "FunctionAssociations": {
+          "Items": [
+            {
+              "EventType": "viewer-request",
+              "FunctionARN": "arn:aws:cloudfront::911167921393:function/mburnsdev-photos-path"
+            },
+            {
+              "EventType": "viewer-response",
+              "FunctionARN": "arn:aws:cloudfront::911167921393:function/mburnsdev-photos-headers"
+            }
+          ],
+          "Quantity": 2
+        },
+        "LambdaFunctionAssociations": {
+          "Quantity": 0
+        },
+        "PathPattern": "/photos/*",
+        "SmoothStreaming": false,
+        "TargetOriginId": "mjburns-processed-photos",
+        "TrustedKeyGroups": {
+          "Enabled": false,
+          "Quantity": 0
+        },
+        "TrustedSigners": {
+          "Enabled": false,
+          "Quantity": 0
+        },
+        "ViewerProtocolPolicy": "redirect-to-https"
+      }
+    ],
+    "Quantity": 1
   },
   "CallerReference": "14d9f280-f118-416f-8e7f-a65ab9644b05",
   "Comment": "",
@@ -96,9 +145,26 @@
         "S3OriginConfig": {
           "OriginAccessIdentity": ""
         }
+      },
+      {
+        "ConnectionAttempts": 3,
+        "ConnectionTimeout": 10,
+        "CustomHeaders": {
+          "Quantity": 0
+        },
+        "DomainName": "mjburns-processed-photos.s3.us-east-1.amazonaws.com",
+        "Id": "mjburns-processed-photos",
+        "OriginAccessControlId": "E25KQ68WY081NS",
+        "OriginPath": "",
+        "OriginShield": {
+          "Enabled": false
+        },
+        "S3OriginConfig": {
+          "OriginAccessIdentity": ""
+        }
       }
     ],
-    "Quantity": 1
+    "Quantity": 2
   },
   "PriceClass": "PriceClass_100",
   "Restrictions": {

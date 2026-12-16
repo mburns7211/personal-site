@@ -1,0 +1,4 @@
+{
+  "Comment": "Content-Type and Cache-Control for /photos/*",
+  "Runtime": "cloudfront-js-2.0"
+}

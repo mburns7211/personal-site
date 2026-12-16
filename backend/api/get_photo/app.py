@@ -1,51 +1,49 @@
 import json
-import boto3
 import os
+import time
+from urllib.parse import quote
 
-# Initialize S3 client
+import boto3
+
+# Created once per container so warm invocations reuse the connection.
 s3 = boto3.client("s3")
 
-# Set your S3 bucket name
-BUCKET_NAME = "mjburns-processed-photos"
+BUCKET_NAME = os.environ.get("S3_BUCKET_NAME", "mjburns-processed-photos")
+# Photos are served by CloudFront (path /photos/* -> the photos bucket via OAC),
+# so the API only lists keys; no presigning needed.
+PHOTO_BASE_URL = os.environ.get("PHOTO_BASE_URL", "https://mburnsdev.com/photos")
 
-def generate_presigned_url(bucket, key, expiration=3600):
-    return s3.generate_presigned_url(
-        "get_object",
-        Params={"Bucket": bucket, "Key": key},
-        ExpiresIn=expiration,
-)
+# Warm containers reuse the listing for a minute instead of calling S3 each time.
+CACHE_SECONDS = 60
+_cache = {"body": None, "at": 0.0}
+
+HEADERS = {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*",
+    "Cache-Control": "public, max-age=300",
+}
+
 
 def lambda_handler(event, context):
+    if _cache["body"] is not None and time.time() - _cache["at"] < CACHE_SECONDS:
+        return {"statusCode": 200, "headers": HEADERS, "body": _cache["body"]}
     try:
-        # List objects in the S3 bucket
-        response = s3.list_objects_v2(Bucket=BUCKET_NAME)
+        photos = []
+        for page in s3.get_paginator("list_objects_v2").paginate(Bucket=BUCKET_NAME):
+            for item in page.get("Contents", []):
+                key = item["Key"]
+                if key.endswith("/"):
+                    continue
+                photos.append({"url": f"{PHOTO_BASE_URL}/{quote(key)}", "name": key})
 
-        # Extract file details if available
-        if "Contents" in response:
-            photos = [
-                {
-                    "url": generate_presigned_url(BUCKET_NAME, item["Key"]),
-                    "name": item["Key"],
-                }
-                for item in response["Contents"]
-            ]
-        else:
-            photos = []
-
-        # Return response
-        return {
-            "statusCode": 200,
-            "headers": {
-                "Content-Type": "application/json",
-                "Access-Control-Allow-Origin": "*"
-            },
-            "body": json.dumps(photos)
-        }
-
+        body = json.dumps(photos)
+        _cache.update(body=body, at=time.time())
+        return {"statusCode": 200, "headers": HEADERS, "body": body}
 
     except Exception as e:
-        print(f"Error fetching S3 images: {e}")
+        print(f"Error listing photos: {e}")
         return {
             "statusCode": 500,
+            "headers": {"Content-Type": "application/json", "Access-Control-Allow-Origin": "*"},
             "body": json.dumps({"error": "Failed to fetch images from S3."}),
         }

@@ -7,6 +7,10 @@ CERT_ARN=arn:aws:acm:us-east-1:911167921393:certificate/8d5a1c6c-2449-4e5f-9d0c-
 SITE_BUCKET=mburnsdev.com
 WWW_BUCKET=www.mburnsdev.com
 LOG_BUCKET=logs.mburnsdev.com
+# Photos: served by the distribution under /photos/* from this bucket (created by the photo-processing stack)
+PHOTOS_BUCKET=mjburns-processed-photos
+PHOTOS_CACHE_POLICY_ID=55e749c2-d9f1-430d-a61e-728924393313
+CF_FUNCTIONS=(mburnsdev-photos-path mburnsdev-photos-headers)
 ALL_BUCKETS=(mburnsdev.com www.mburnsdev.com logs.mburnsdev.com mjburns-raw-photos mjburns-processed-photos)
 LOG_GROUPS=(/aws/lambda/S3PhotoApiFunction /aws/lambda/PhotoProcessingFunction)
 export AWS_DEFAULT_REGION=us-east-1
