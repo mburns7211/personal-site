@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Box, Button, Card, CircularProgress, Typography } from "@mui/material";
+import { Box, Button, Card, CircularProgress, Link, Typography } from "@mui/material";
 import PageHeader from "../components/PageHeader";
 
 const API_URL = "https://0mm3sz7j87.execute-api.us-east-1.amazonaws.com/Prod/get-s3-photos";
@@ -107,6 +107,20 @@ const Photography = () => {
                         <Typography variant="body2" color="text.secondary">
                             {currentIndex + 1} / {photos.length}
                             {photo.name ? ` · ${photo.name}` : ""}
+                            {photo.original && (
+                                <>
+                                    {" · "}
+                                    <Link
+                                        href={photo.original}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        color="inherit"
+                                        underline="hover"
+                                    >
+                                        View full size
+                                    </Link>
+                                </>
+                            )}
                         </Typography>
                         <Box sx={{ display: "flex", gap: 1 }}>
                             <Button variant="outlined" onClick={prevPhoto}>Back</Button>
