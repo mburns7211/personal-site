@@ -21,7 +21,14 @@ export const figures = [
   { value: '50%+', label: 'of the firm uses my AI platform' },
 ];
 
+// `cta` labels the link; it defaults to GitHub.
 export const projects = [
+  {
+    title: 'Strategy Lab',
+    description: 'A beginner-first app for learning how investing strategies work: plain-English rules, honest backtests and a fair leaderboard.',
+    link: '/projects/strategy-lab',
+    cta: 'Read more',
+  },
   {
     title: 'Algorithmic Trading',
     description: "Working through O'Reilly's Python for Algorithmic Trading.",

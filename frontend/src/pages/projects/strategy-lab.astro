@@ -1,0 +1,194 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const facts = [
+  { value: '184', label: 'automated tests' },
+  { value: '0', label: 'broker connections, by design' },
+  { value: '97.9%', label: 'of test phrases read correctly' },
+  { value: '1', label: 'home PC it runs on' },
+];
+
+const bench = [
+  { reader: 'Built-in phrase reader', corpus: '100%', hard: '26.7%', speed: 'instant' },
+  { reader: 'qwen3.5:4b (local)', corpus: '54.2%', hard: '60.0%', speed: '3.8 s' },
+  { reader: 'phi4-mini (local)', corpus: '39.6%', hard: '33.3%', speed: '4.4 s' },
+  { reader: 'Built-in, then qwen3.5:4b', corpus: '97.9%', hard: '66.7%', speed: 'instant for most' },
+];
+---
+<Layout title="Strategy Lab" description="Strategy Lab: a beginner-first playground for learning how investing strategies work, with plain-English rules, honest backtests and a fair leaderboard.">
+  <p class="kicker"><a href="/projects">Projects</a> · 2026</p>
+  <h1 class="title">Strategy Lab: a place to learn why most trading ideas <em>don't work</em>.</h1>
+  <p class="lede">
+    A phone-first web app where people with no finance background describe an investing idea in everyday words,
+    test it on twenty years of prices, try to improve it, and find out honestly whether the result is skill or luck.
+  </p>
+
+  <dl class="facts sans">
+    {facts.map((f) => (
+      <div>
+        <dt>{f.value}</dt>
+        <dd>{f.label}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <article class="body">
+    <section>
+      <div class="sec-head"><span class="num">01</span><h2>Why I built it</h2></div>
+      <p>
+        Backtesting tools are built for people who already know what a Sharpe ratio is. Beginners get either a
+        black box or a code editor, and both make the same mistake easy to miss: if you try enough variations of an
+        idea on the same history, one of them will look brilliant by chance.
+      </p>
+      <p>
+        I wanted something a friend with no finance experience could open on a phone and use without help:
+        type “split my money between tech, the S&amp;P 500 and value stocks by strength, and hide in T-bills when
+        none are doing well”, see what that would have done to $10,000 since 2005, and be told plainly when a
+        great-looking result probably isn't real.
+      </p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">02</span><h2>How it works</h2></div>
+      <ol class="steps">
+        <li><strong>Create.</strong> Describe an idea in plain English. It becomes a rule model you can read and
+          edit step by step. Everyday words like “bonds”, “gold” or “Apple” turn into well-known funds and tickers,
+          and every assumption the app made is listed.</li>
+        <li><strong>Test.</strong> Run it on past prices with realistic costs, next to simply buying and holding.
+          Results come with plain warnings: too few trades, too short a period, survivorship bias.</li>
+        <li><strong>Improve.</strong> One tap tries about a hundred variations of the model's numbers on older prices,
+          checks the best on newer prices it never saw, and says in plain words whether the gain looks real. A
+          locked “final exam” period gives one last honest look.</li>
+        <li><strong>Compete.</strong> Enter a public leaderboard. Every entry is re-tested on the same settings
+          ($10,000, 2005 to today, same costs, against the S&amp;P 500), so nobody wins by picking flattering
+          dates. Anyone can open an entry, read its rules and copy it.</li>
+        <li><strong>Learn.</strong> Short lessons and twelve badges for small experiments, including one for
+          getting a “probably luck” verdict.</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">03</span><h2>Honesty is the feature</h2></div>
+      <p>
+        The point of the app is to teach skepticism, so the parts that keep results honest are treated as core and
+        have their own tests:
+      </p>
+      <ul>
+        <li><strong>No look-ahead.</strong> A strategy decides at the close and trades at the next day's open. A test
+          changes future prices and proves past decisions never change.</li>
+        <li><strong>A holdout the optimizer can't see.</strong> Those rows are cut off before any trial runs. Opening
+          the final exam is a separate action that gets counted, and reusing it triggers a warning.</li>
+        <li><strong>The deflated Sharpe ratio</strong> (Bailey &amp; López de Prado), which asks whether the best of
+          N attempts beats what N lucky coin flips would produce. It counts trials across every search on the same
+          model and data, not just the latest one.</li>
+        <li><strong>Peak checks.</strong> If the best setting's neighbours score less than half as well, it's flagged
+          as an isolated peak rather than a robust plateau.</li>
+        <li><strong>Leaderboard flags</strong> like “Few trades” and “Tuned by Improve”, so the top of the board teaches
+          caution instead of hype.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">04</span><h2>Plain English without a cloud model</h2></div>
+      <p>
+        Turning a sentence into rules is the riskiest part, so I never let anything write code. A deterministic
+        phrase reader converts the sentence into the same JSON the step-by-step builder edits. When it can't read the
+        wording, a small language model running locally through Ollama gets a second try. Its reply is constrained to
+        the builder's JSON schema and then validated, so the worst it can do is produce a rule you'll see and fix.
+      </p>
+      <p>
+        To pick the model, I ran a bake-off on 48 everyday phrasings and 15 deliberately loose ones, scored strictly
+        (an EMA where an SMA was meant counts as wrong):
+      </p>
+      <div class="table-wrap">
+        <table class="sans">
+          <thead>
+            <tr><th>Reader</th><th>Everyday phrasings</th><th>Loose phrasings</th><th>Typical speed</th></tr>
+          </thead>
+          <tbody>
+            {bench.map((b) => (
+              <tr><td>{b.reader}</td><td>{b.corpus}</td><td>{b.hard}</td><td>{b.speed}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Neither approach wins alone. The phrase reader is exact and instant on wording it knows but brittle on
+        anything else. The 4-billion-parameter model handles loose wording better but gets about half the everyday
+        phrasings subtly wrong. Combined, with the phrase reader first, only 14 of the 63 phrasings ever reach the
+        model and accuracy beats either one alone. No API keys are involved and nothing leaves the machine.
+      </p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">05</span><h2>Under the hood</h2></div>
+      <ul>
+        <li><strong>Backend:</strong> Python 3.12 and FastAPI, a bar-by-bar NumPy and pandas backtest engine with
+          commission, slippage and several position-sizing modes, SQLite, and a Parquet price cache.</li>
+        <li><strong>Optimizer:</strong> grid and random search, walk-forward folds and an in-sample /
+          out-of-sample / holdout split, run in separate processes so the site stays responsive.</li>
+        <li><strong>Models:</strong> no-code rule models (“buy when…, sell when…”) and switch models that rank a
+          list of funds and hold the strongest, with optional weighting by strength. Every number in a rule
+          becomes a setting the optimizer can search.</li>
+        <li><strong>Frontend:</strong> React, TypeScript and Vite, phone-first, with light and dark themes.</li>
+        <li><strong>Accounts:</strong> scrypt password hashes, session tokens stored only as hashes, same-origin
+          checks and rate-limited sign-in. Models and tests are private to their owner; only leaderboard entries
+          are public.</li>
+        <li><strong>Hosting:</strong> it runs on a PC at home, listens only on localhost, and is shared over a
+          private Tailscale network. It isn't exposed to the public internet.</li>
+      </ul>
+      <p>
+        I built it with Claude Code as a pair programmer, one tested milestone at a time: the engine first, then data,
+        the optimizer, the rule builder, plain English, and finally accounts and the leaderboard.
+      </p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">06</span><h2>What's next</h2></div>
+      <p>
+        Right now it's a personal install for me and a few friends. Opening it to strangers would mean replacing the
+        free price feed with properly licensed data, moving background searches to a real job queue, adding
+        backups, monitoring and moderation, and switching off the advanced Python strategies in shared mode.
+      </p>
+      <p>On the learning side, the ideas I'm most excited about are:</p>
+      <ul>
+        <li><strong>Point-in-time universes,</strong> so “the S&amp;P 500” means the stocks that were in it then,
+          including the ones that later failed.</li>
+        <li><strong>A forward-tested leaderboard,</strong> where an entry's rules are frozen on the day it's entered
+          and scored only on prices after that date.</li>
+        <li><strong>Outcome ranges</strong> instead of a single equity curve, and a breakdown by calm and stressed periods.</li>
+        <li><strong>Class leaderboards</strong> a teacher can run for a group.</li>
+      </ul>
+      <p class="note sans">
+        Strategy Lab is for research and education. It has no broker connections, places no orders, and nothing it
+        shows is investment advice. The source is private for now.
+      </p>
+    </section>
+  </article>
+
+  <p class="back sans"><a href="/projects">← All projects</a></p>
+</Layout>
+
+<style>
+  .kicker a { text-decoration: none; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 56px 0 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .facts div { padding: 22px 18px 20px 0; }
+  .facts dt { font: 400 clamp(30px, 4vw, 44px)/1 var(--serif); letter-spacing: -0.02em; color: var(--ink); }
+  .facts dd { margin: 8px 0 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .body { max-width: 44em; }
+  .body p, .body li { line-height: 1.7; }
+  .body ul, .body ol { padding-left: 1.2em; }
+  .body li { margin: 0 0 12px; }
+  .steps li::marker { color: var(--accent); font-family: var(--sans); font-weight: 600; }
+  .table-wrap { overflow-x: auto; margin: 24px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-weight: 600; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--ink); padding: 0 16px 10px 0; }
+  td { border-bottom: 1px solid var(--rule); padding: 12px 16px 12px 0; white-space: nowrap; }
+  tbody tr:last-child td { font-weight: 600; color: var(--accent); }
+  .note { margin-top: 32px; padding: 16px 18px; background: var(--paper-deep); font-size: 14px; color: var(--muted); }
+  .back { margin-top: 64px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .back a { text-decoration: none; color: var(--accent); }
+  @media (max-width: 720px) {
+    .facts { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

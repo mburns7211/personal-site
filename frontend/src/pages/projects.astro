@@ -9,13 +9,13 @@ import { projects, GITHUB } from '../data/site.js';
 
   <section>
     {projects.map((p, i) => (
-      <a class="project" href={p.link} rel="noopener noreferrer">
+      <a class="project" href={p.link} rel={p.link.startsWith('/') ? undefined : 'noopener noreferrer'}>
         <span class="sans num">{String(i + 1).padStart(2, '0')}</span>
         <div class="text">
           <h2>{p.title}</h2>
           <p>{p.description}</p>
         </div>
-        <span class="sans go">GitHub →</span>
+        <span class="sans go">{p.cta ?? 'GitHub'} →</span>
       </a>
     ))}
   </section>
