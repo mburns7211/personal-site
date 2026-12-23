@@ -43,6 +43,7 @@
           "Quantity": 0
         },
         "PathPattern": "/photos/*",
+        "ResponseHeadersPolicyId": "67f7725c-6f97-4210-82d7-5512b31e9d03",
         "SmoothStreaming": false,
         "TargetOriginId": "mjburns-processed-photos",
         "TrustedKeyGroups": {
@@ -108,6 +109,7 @@
     "LambdaFunctionAssociations": {
       "Quantity": 0
     },
+    "ResponseHeadersPolicyId": "67f7725c-6f97-4210-82d7-5512b31e9d03",
     "SmoothStreaming": false,
     "TargetOriginId": "mburnsdev.com.s3-website-us-east-1.amazonaws.com",
     "TrustedKeyGroups": {

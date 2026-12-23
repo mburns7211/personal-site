@@ -18,6 +18,16 @@
     "Type": "AAAA"
   },
   {
+    "Name": "mburnsdev.com.",
+    "ResourceRecords": [
+      {
+        "Value": "\"google-site-verification=PHfLwfo8ZM07vkcLyoJTSW8f1axh3UrQjgaKeXjLhUA\""
+      }
+    ],
+    "TTL": 300,
+    "Type": "TXT"
+  },
+  {
     "Name": "_3442078ae84fdc2cadb8cce5db1b4cb3.mburnsdev.com.",
     "ResourceRecords": [
       {
