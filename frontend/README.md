@@ -15,7 +15,8 @@ Run from this folder after `npm install`:
 * `src/pages/`: one `.astro` file per page; the file name is the URL (`skills.astro` is `/skills`)
 * `src/layouts/Layout.astro`: shared `<head>`, masthead, navigation (a `<details>` menu on phones, no script) and footer
 * `src/styles/global.css`: the Editorial theme (colours, type, shared pieces such as section headings and buttons)
-* `src/data/`: content used by the pages: `skills.js` (Skills page and Resume skills), `resume.js` (Resume page), `site.js` (links, home page figures, projects, featured photos)
+* `src/data/`: content used by the pages: `skills.js` (Skills page and Resume skills), `resume.js` (Resume page), `site.js` (links, home page figures, projects, featured photos), `photoAlt.js` (alt text per photo; add a line when you upload new ones)
+* The Photography page writes the photo list into its HTML at build time, so redeploy after adding or removing photos. `@astrojs/sitemap` generates `sitemap-index.xml`
 * `src/resources/Matthew_Burns_Resume.pdf`: imported by the Resume page, so the build ships it with a hashed name under `_astro/`
 * `public/`: copied as-is to the build root (favicon, icons, `manifest.json`, `robots.txt`)
 * `resume/`: HTML source of the resume PDF; `resume/build-pdf.sh` regenerates the PDF with headless Chrome. Keep it in step with `src/data/resume.js`

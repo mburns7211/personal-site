@@ -1,8 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { PHOTO_API } from '../data/site.js';
+import { photoAlt } from '../data/photoAlt.js';
+
+// The photo list is also written into the HTML at build time so search engines can see it.
+// The script below refreshes it from the API, so new uploads show without a redeploy.
+let photos = [];
+try {
+  const res = await fetch(PHOTO_API, { signal: AbortSignal.timeout(20000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  photos = await res.json();
+} catch (err) {
+  console.warn(`Photography: building without the photo list (${err.message})`);
+}
 ---
-<Layout title="Photography" description="Photographs by Matt Burns.">
+<Layout title="Photography" description="Film photography by Matt Burns, a software and data engineer in Philadelphia.">
   <p class="kicker">Photography</p>
   <h1 class="title">From the <em>archive</em>.</h1>
   <p class="lede">A selection of my photos. Let the slideshow play, browse with the arrows or by swiping, or switch to the grid to see them all.</p>
@@ -32,7 +44,13 @@ import { PHOTO_API } from '../data/site.js';
       </div>
     </div>
 
-    <div class="grid" data-panel="grid" hidden></div>
+    <div class="grid" data-panel="grid" hidden>
+      {photos.map((photo, i) => (
+        <button type="button" data-index={i} aria-label={`Open photo ${i + 1} of ${photos.length}`}>
+          <img src={photo.thumb || photo.url} alt={photoAlt[photo.name] ?? 'Photograph by Matt Burns'} loading="lazy" decoding="async" />
+        </button>
+      ))}
+    </div>
     <noscript><p class="sans">The photo viewer needs JavaScript.</p></noscript>
   </section>
 </Layout>
@@ -85,6 +103,8 @@ import { PHOTO_API } from '../data/site.js';
 </style>
 
 <script>
+  import { photoAlt } from '../data/photoAlt.js';
+
   const SLIDE_MS = 5000;
   const root = document.querySelector('.gallery');
   const img = root.querySelector('[data-photo]');
@@ -119,7 +139,7 @@ import { PHOTO_API } from '../data/site.js';
     img.style.transform = '';
     img.classList.add('loading');
     img.src = photo.url;
-    img.alt = `Photo ${index + 1} of ${photos.length}`;
+    img.alt = photoAlt[photo.name] ?? `Photo ${index + 1} of ${photos.length}`;
     count.textContent = `${index + 1} / ${photos.length}`;
     full.hidden = !photo.original;
     if (photo.original) full.href = photo.original;
@@ -157,13 +177,13 @@ import { PHOTO_API } from '../data/site.js';
       b.setAttribute('aria-label', `Open photo ${i + 1} of ${photos.length}`);
       const t = document.createElement('img');
       t.src = photo.thumb || photo.url;
-      t.alt = '';
+      t.alt = photoAlt[photo.name] ?? 'Photograph by Matt Burns';
       t.loading = 'lazy';
       t.decoding = 'async';
       b.append(t);
       frag.append(b);
     });
-    grid.append(frag);
+    grid.replaceChildren(frag);
     gridBuilt = true;
   }
 

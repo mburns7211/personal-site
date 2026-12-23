@@ -1,15 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { figures, featuredPhotos } from '../data/site.js';
+import { figures, featuredPhotos, GITHUB, LINKEDIN } from '../data/site.js';
 import { skillAreas } from '../data/skills.js';
 import { experience } from '../data/resume.js';
 
 const plates = ['I', 'II', 'III'];
+// Tells search engines that this site and these profiles are the same person.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Matthew Burns',
+  alternateName: 'Matt Burns',
+  url: new URL('/', Astro.site).href,
+  jobTitle: 'Data Engineer',
+  worksFor: { '@type': 'Organization', name: 'Clark Capital Management Group' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Maryland' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Philadelphia', addressRegion: 'PA', addressCountry: 'US' },
+  knowsAbout: skillAreas.map((area) => area.title),
+  sameAs: [GITHUB, LINKEDIN],
+};
 const career = experience.flatMap((job) =>
   job.roles.map((role) => ({ title: role.title, company: job.company, dates: role.dates ?? job.dates })),
 );
 ---
-<Layout>
+<Layout structuredData={person}>
   <p class="kicker">Software &amp; Data Engineer · Philadelphia</p>
   <h1 class="display">Building data platforms people <em>actually</em> use.</h1>
 

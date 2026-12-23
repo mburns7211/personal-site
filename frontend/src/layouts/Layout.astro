@@ -1,12 +1,15 @@
 ---
 import '../styles/global.css';
-import { nav, EMAIL, GITHUB, LINKEDIN } from '../data/site.js';
+import { nav, EMAIL, GITHUB, LINKEDIN, SHARE_IMAGE } from '../data/site.js';
 
-const { title, description = 'Matt Burns, software and data engineer in Philadelphia. Data platforms, cloud pipelines, and AI on governed data.' } = Astro.props;
-const fullTitle = title ? `${title} · Matt Burns` : 'Matt Burns · Software & Data Engineer';
+const { title, noindex = false, structuredData, description = 'Matt Burns, software and data engineer in Philadelphia. Data platforms, cloud pipelines, and AI on governed data.' } = Astro.props;
+const fullTitle = title ? `${title} · Matt Burns` : 'Matt Burns · Software & Data Engineer in Philadelphia';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
 const year = new Date().getFullYear();
+// No trailing slash, to match the internal links and the sitemap.
+const canonical = new URL(path, Astro.site).href;
+const image = new URL(SHARE_IMAGE.src, Astro.site).href;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -16,13 +19,20 @@ const year = new Date().getFullYear();
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f5f1ea" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/logo192.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Matt Burns" />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={SHARE_IMAGE.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {structuredData && <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

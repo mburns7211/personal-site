@@ -1,0 +1,59 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout title="This website" description="How mburnsdev.com is built: a static Astro site on S3 and CloudFront, with a Lambda photo API and infrastructure kept in git.">
+  <p class="kicker"><a href="/projects">Projects</a> · Astro and AWS</p>
+  <h1 class="title">How this site is <em>built</em>.</h1>
+  <p class="lede">A static site on AWS, with a small serverless pipeline behind the photography page.</p>
+
+  <article class="body">
+    <section>
+      <div class="sec-head"><span class="num">01</span><h2>Front end</h2></div>
+      <p>
+        Pages are built with <a href="https://astro.build">Astro</a> into plain HTML and CSS using system fonts.
+        The only hand-written JavaScript in the browser is the photo viewer.
+      </p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">02</span><h2>Hosting</h2></div>
+      <ul>
+        <li>A private S3 bucket holds the site, readable only through CloudFront.</li>
+        <li>CloudFront Functions map clean URLs such as <code>/skills</code> to their files.</li>
+        <li>Route 53 and an ACM certificate handle the domain and HTTPS.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">03</span><h2>Photo pipeline</h2></div>
+      <p>
+        Uploading a scan to S3 triggers a Lambda function that watermarks it, using the same
+        approach as <a href="/projects/multiwatermark">multiwatermark</a>, and writes a web-sized copy and a thumbnail.
+        A second function behind API Gateway lists the photos for the gallery.
+      </p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">04</span><h2>Infrastructure in git</h2></div>
+      <p>
+        The live AWS configuration is stored as files in the repository. One script compares AWS with git and
+        reports drift, another applies the files, and a third captures changes made in the console.
+      </p>
+    </section>
+  </article>
+
+  <p class="back sans"><a href="https://github.com/mburns7211/personal-site">Source on GitHub →</a></p>
+  <p class="back sans"><a href="/projects">← All projects</a></p>
+</Layout>
+
+<style>
+  .kicker a { text-decoration: none; }
+  .body { max-width: 44em; }
+  .body p, .body li { line-height: 1.7; }
+  .body ul { padding-left: 1.2em; }
+  .body li { margin: 0 0 12px; }
+  pre { overflow-x: auto; padding: 16px 18px; background: var(--paper-deep); font-size: 13.5px; }
+  .back { margin-top: 48px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .back + .back { margin-top: 12px; }
+  .back a { text-decoration: none; color: var(--accent); }
+</style>

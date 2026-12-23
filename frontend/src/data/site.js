@@ -21,6 +21,12 @@ export const figures = [
   { value: '50%+', label: 'of the firm uses my AI platform' },
 ];
 
+// Preview picture for links shared on LinkedIn, Slack, iMessage and so on.
+export const SHARE_IMAGE = {
+  src: '/photos/web/641Burns008669-R1-026-11A.jpg',
+  alt: 'Sailboats and small boats anchored on calm blue water',
+};
+
 // `cta` labels the link; it defaults to GitHub.
 export const projects = [
   {
@@ -37,12 +43,14 @@ export const projects = [
   {
     title: 'Personal Site',
     description: 'The source for this site, including its AWS infrastructure.',
-    link: 'https://github.com/mburns7211/personal-site',
+    link: '/projects/personal-site',
+    cta: 'Read more',
   },
   {
     title: 'Watermark Python Library',
     description: 'A small Python package for adding watermarks to images, published on PyPI as multiwatermark.',
-    link: 'https://github.com/mburns7211/multiwatermark',
+    link: '/projects/multiwatermark',
+    cta: 'Read more',
   },
 ];
 

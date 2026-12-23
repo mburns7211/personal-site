@@ -1,0 +1,60 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout title="multiwatermark" description="multiwatermark: a small Python library that uses Pillow to place several non-overlapping text watermarks on an image.">
+  <p class="kicker"><a href="/projects">Projects</a> · Python</p>
+  <h1 class="title">multiwatermark: watermarks that are harder to <em>crop out</em>.</h1>
+  <p class="lede">
+    A small Python library that places several copies of a text watermark at random, non-overlapping
+    positions on an image.
+  </p>
+
+  <article class="body">
+    <section>
+      <div class="sec-head"><span class="num">01</span><h2>Why several</h2></div>
+      <p>A single watermark in a corner is easy to crop off. Scattering a few across the frame makes that much harder.</p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">02</span><h2>Using it</h2></div>
+      <pre><code>{`pip install multiwatermark
+
+from multiwatermark import multiwatermark
+
+multiwatermark.add_watermark("input.jpeg", "Example Text", "output.jpeg",
+                             opacity=128, watermark_count=5)`}</code></pre>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">03</span><h2>How it works</h2></div>
+      <ul>
+        <li>Draws the text on a transparent layer with <a href="https://python-pillow.org">Pillow</a>.</li>
+        <li>Picks random positions and rejects any that would overlap one already chosen.</li>
+        <li>Blends the layer over the image at the requested opacity and saves a JPEG.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">04</span><h2>Where it runs</h2></div>
+      <p>
+        The photos on this site are watermarked by an AWS Lambda function that uses the same approach.
+        Uploading a photo to S3 triggers it, and it also makes the web-sized copy and thumbnail.
+      </p>
+    </section>
+  </article>
+
+  <p class="back sans"><a href="https://github.com/mburns7211/multiwatermark">Source on GitHub →</a></p>
+  <p class="back sans"><a href="/projects">← All projects</a></p>
+</Layout>
+
+<style>
+  .kicker a { text-decoration: none; }
+  .body { max-width: 44em; }
+  .body p, .body li { line-height: 1.7; }
+  .body ul { padding-left: 1.2em; }
+  .body li { margin: 0 0 12px; }
+  pre { overflow-x: auto; padding: 16px 18px; background: var(--paper-deep); font-size: 13.5px; }
+  .back { margin-top: 48px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .back + .back { margin-top: 12px; }
+  .back a { text-decoration: none; color: var(--accent); }
+</style>
